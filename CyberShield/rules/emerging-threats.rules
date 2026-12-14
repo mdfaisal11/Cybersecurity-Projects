@@ -1,0 +1,34 @@
+# ==============================================================================
+# Emerging Threats (ET Open) Signatures Subset
+# Aligned with Kibana / Logz.io SOC Dashboard Visualizations
+# ==============================================================================
+
+# 1. DoublePulsar Backdoor Communication (Top hit in SOC Dashboard: 30,339 alerts)
+alert smb $EXTERNAL_NET any -> $HOME_NET [139,445] (msg:"ET EXPLOIT [PTsecurity] DoublePulsar Backdoor installation communication"; flow:established,to_server; content:"|ff|SMB"; depth:4; offset:4; content:"|51 00|"; distance:25; within:2; metadata:created_at 2017_04_24, signature_severity Major; classtype:trojan-activity; sid:2024218; rev:3;)
+
+# 2. Potential SSH Scan (Managed via AnomalyDetector > 5 port sweep rule)
+# alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"ET SCAN Potential SSH Scan"; flags:S,12; threshold:type both, track by_src, count 5, seconds 120; classtype:attempted-recon; sid:2001219; rev:19;)
+
+# 3. SSH Session in progress on Expected Port (Disabled - normal administrative traffic)
+# alert tcp $HOME_NET 22 -> $EXTERNAL_NET any (msg:"ET POLICY SSH session in progress on Expected Port"; flow:established; content:"SSH-"; classtype:policy-violation; sid:2002911; rev:5;)
+
+# 4. NMAP -sS window 1024 (Disabled - single-packet rule falsely flags 1-5 port scans; >5 port scans tracked in core/anomaly_detector.py)
+# alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"ET SCAN NMAP -sS window 1024"; fragbits:!M; fragoffset:0; dsize:0; flags:S,12; ack:0; window:1024; classtype:attempted-recon; sid:2009582; rev:4;)
+
+# 5. Suspicious inbound to MSSQL port 1433 (Disabled - single-port probe should not trigger on 1-5 port scans)
+# alert tcp $EXTERNAL_NET any -> $HOME_NET 1433 (msg:"ET SCAN Suspicious inbound to MSSQL port 1433"; flags:S,12; threshold:type limit, track by_src, count 1, seconds 60; classtype:attempted-recon; sid:2010935; rev:2;)
+
+# 6. MS Terminal Server Traffic on Non-standard Port (Disabled - false positive on client ephemeral return traffic)
+# alert tcp $EXTERNAL_NET any -> $HOME_NET !3389 (msg:"ET SCAN MS Terminal Server Traffic on Non-standard Port"; flow:to_server,established; content:"|03 00 00|"; depth:3; classtype:attempted-recon; sid:2010937; rev:1;)
+
+# 7. DShield Block Listed Source Group 1
+alert ip [177.37.163.59,190.65.88.160,114.34.158.54] any -> $HOME_NET any (msg:"ET DROP Dshield Block Listed Source group 1"; threshold:type limit, track by_src, count 1, seconds 300; classtype:misc-attack; sid:2400000; rev:2400;)
+
+# 8. Reserved Internal IP Traffic (Disabled - Link-Local 169.254.0.0/16 is normal OS background broadcast)
+# alert ip 169.254.0.0/16 any -> $HOME_NET any (msg:"ET POLICY Reserved Internal IP Traffic"; classtype:bad-unknown; sid:2000001; rev:1;)
+
+# 9. EternalBlue SMB Remote Code Execution
+alert smb $EXTERNAL_NET any -> $HOME_NET [139,445] (msg:"ET EXPLOIT EternalBlue SMB Remote Code Execution MS17-010"; flow:to_server,established; content:"|ff|SMB|25|"; depth:5; offset:4; classtype:attempted-admin; sid:2024217; rev:4;)
+
+# 10. Apache Log4j JNDI RCE Attempt
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"ET WEB_SPECIFIC_APPS Apache Log4j JNDI RCE Attempt (CVE-2021-44228)"; flow:established,to_server; content:"${jndi:"; nocase; classtype:attempted-admin; sid:2034647; rev:1;)

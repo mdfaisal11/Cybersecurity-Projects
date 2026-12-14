@@ -1,0 +1,218 @@
+# ==============================================================================
+# ENTERPRISE SURICATA ATTACK PREVENTION & DETECTION SIGNATURES
+# Comprehensive Defense Ruleset Covering OWASP Top 10, MITRE ATT&CK,
+# Network Exploits, Malware C2, Brute Force, and Threat Intelligence Feeds
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. SQL INJECTION (SQLi) - OWASP A03 / MITRE T1190
+# ------------------------------------------------------------------------------
+alert http any any -> any any (msg:"ATTACK-WEB SQL Injection - SELECT Query Detected"; flow:established,to_server; content:"SELECT"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100001; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP SQL Injection - SELECT Query Inbound"; flow:established,to_server; content:"SELECT"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100002; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB SQL Injection - Boolean Tautology (OR 1=1)"; flow:established,to_server; content:"or"; nocase; content:"1=1"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100003; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP SQL Injection - Boolean Tautology Blocked"; flow:established,to_server; content:"or"; nocase; content:"1=1"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100004; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB SQL Injection - UNION SELECT Exfiltration"; flow:established,to_server; content:"union"; nocase; content:"select"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100005; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP SQL Injection - UNION SELECT Blocked"; flow:established,to_server; content:"union"; nocase; content:"select"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100006; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB SQL Injection - Time-based Blind (Sleep/Benchmark)"; flow:established,to_server; content:"sleep("; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100007; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP SQL Injection - Time-based Blind Blocked"; flow:established,to_server; content:"sleep("; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100008; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB SQL Injection - Schema Reconnaissance (information_schema)"; flow:established,to_server; content:"information_schema"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100009; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP SQL Injection - information_schema Access Blocked"; flow:established,to_server; content:"information_schema"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100010; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 2. CROSS-SITE SCRIPTING (XSS) - OWASP A03 / MITRE T1059.007
+# ------------------------------------------------------------------------------
+alert http any any -> any any (msg:"ATTACK-WEB Cross-Site Scripting (XSS) - <script> tag"; flow:established,to_server; content:"<script>"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100011; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Cross-Site Scripting (XSS) - <script> tag Blocked"; flow:established,to_server; content:"<script>"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100012; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Cross-Site Scripting (XSS) - Javascript URI Scheme"; flow:established,to_server; content:"javascript:"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100013; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Cross-Site Scripting (XSS) - Javascript URI Blocked"; flow:established,to_server; content:"javascript:"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100014; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Cross-Site Scripting (XSS) - DOM Event Handler (onerror/onload)"; flow:established,to_server; content:"onerror="; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100015; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Cross-Site Scripting (XSS) - Event Handler Blocked"; flow:established,to_server; content:"onerror="; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100016; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Cross-Site Scripting (XSS) - SVG Vector Injection"; flow:established,to_server; content:"<svg"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100017; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Cross-Site Scripting (XSS) - SVG Vector Blocked"; flow:established,to_server; content:"<svg"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100018; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 3. SERVER-SIDE REQUEST FORGERY (SSRF) - OWASP A10 / MITRE T1190
+# ------------------------------------------------------------------------------
+alert http any any -> any any (msg:"ATTACK-WEB SSRF - AWS/Cloud Metadata Service Access (169.254.169.254)"; flow:established,to_server; content:"169.254.169.254"; http_uri; classtype:web-application-attack; priority:1; sid:100021; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP SSRF - Cloud Metadata Service (169.254.169.254) Blocked"; flow:established,to_server; content:"169.254.169.254"; http_uri; classtype:web-application-attack; priority:1; sid:100022; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB SSRF - Localhost / Loopback Service Probe"; flow:established,to_server; content:"127.0.0.1"; http_uri; classtype:web-application-attack; priority:1; sid:100023; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP SSRF - Localhost Loopback Probe Blocked"; flow:established,to_server; content:"127.0.0.1"; http_uri; classtype:web-application-attack; priority:1; sid:100024; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 4. PATH TRAVERSAL & LOCAL/REMOTE FILE INCLUSION (LFI/RFI)
+# ------------------------------------------------------------------------------
+alert http any any -> any any (msg:"ATTACK-WEB Path Traversal Attempt (../)"; flow:established,to_server; content:"../"; http_uri; classtype:web-application-attack; priority:1; sid:100031; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Path Traversal Attempt (../) Blocked"; flow:established,to_server; content:"../"; http_uri; classtype:web-application-attack; priority:1; sid:100032; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Windows Path Traversal Attempt (..\\)"; flow:established,to_server; content:"..\\"; http_uri; classtype:web-application-attack; priority:1; sid:100033; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Windows Path Traversal Attempt (..\\) Blocked"; flow:established,to_server; content:"..\\"; http_uri; classtype:web-application-attack; priority:1; sid:100034; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Local File Inclusion (LFI) - /etc/passwd Access"; flow:established,to_server; content:"/etc/passwd"; http_uri; classtype:web-application-attack; priority:1; sid:100035; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Local File Inclusion (LFI) - /etc/passwd Blocked"; flow:established,to_server; content:"/etc/passwd"; http_uri; classtype:web-application-attack; priority:1; sid:100036; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Local File Inclusion (LFI) - Windows boot.ini Access"; flow:established,to_server; content:"boot.ini"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100037; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Local File Inclusion (LFI) - Windows boot.ini Blocked"; flow:established,to_server; content:"boot.ini"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100038; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Remote File Inclusion (RFI) - Remote URL in parameter"; flow:established,to_server; content:"=http://"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100039; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Remote File Inclusion (RFI) Blocked"; flow:established,to_server; content:"=http://"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100040; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 5. REMOTE COMMAND EXECUTION (RCE) - MITRE T1059
+# ------------------------------------------------------------------------------
+alert http any any -> any any (msg:"ATTACK-WEB Remote Command Injection (/bin/sh or /bin/bash)"; flow:established,to_server; content:"/bin/sh"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100041; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Remote Command Injection (/bin/sh) Blocked"; flow:established,to_server; content:"/bin/sh"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100042; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Remote Command Injection (cmd.exe / powershell)"; flow:established,to_server; content:"cmd.exe"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100043; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Remote Command Injection (cmd.exe) Blocked"; flow:established,to_server; content:"cmd.exe"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100044; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Remote Command Injection (whoami / id)"; flow:established,to_server; content:"whoami"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100045; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Remote Command Injection (whoami) Blocked"; flow:established,to_server; content:"whoami"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100046; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Linux Bash Reverse Shell Spawn (/dev/tcp)"; flow:established,to_server; content:"/dev/tcp/"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100047; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Linux Bash Reverse Shell Blocked"; flow:established,to_server; content:"/dev/tcp/"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100048; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 6. CRITICAL VULNERABILITIES: LOG4J & SPRING4SHELL
+# ------------------------------------------------------------------------------
+alert http any any -> any any (msg:"EXPLOIT Apache Log4j JNDI RCE Attempt (${jndi:}) - CVE-2021-44228"; flow:established,to_server; content:"${jndi:"; nocase; classtype:attempted-admin; priority:1; sid:100051; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Apache Log4j JNDI RCE Blocked"; flow:established,to_server; content:"${jndi:"; nocase; classtype:attempted-admin; priority:1; sid:100052; rev:1;)
+
+alert http any any -> any any (msg:"EXPLOIT Spring4Shell ClassLoader RCE - CVE-2022-22965"; flow:established,to_server; content:"class.module.classLoader"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100053; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Spring4Shell ClassLoader RCE Blocked"; flow:established,to_server; content:"class.module.classLoader"; nocase; http_uri; classtype:attempted-admin; priority:1; sid:100054; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 7. WEB SHELLS & PERSISTENT BACKDOORS - MITRE T1505.003
+# ------------------------------------------------------------------------------
+alert http any any -> any any (msg:"ATTACK-WEB Known Web Shell Access Request (c99.php)"; flow:established,to_server; content:"c99.php"; nocase; http_uri; classtype:trojan-activity; priority:1; sid:100061; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Known Web Shell Request (c99.php) Blocked"; flow:established,to_server; content:"c99.php"; nocase; http_uri; classtype:trojan-activity; priority:1; sid:100062; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB Known Web Shell Access Request (r57.php / wso.php)"; flow:established,to_server; content:"r57.php"; nocase; http_uri; classtype:trojan-activity; priority:1; sid:100063; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Known Web Shell Request (r57.php) Blocked"; flow:established,to_server; content:"r57.php"; nocase; http_uri; classtype:trojan-activity; priority:1; sid:100064; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-WEB PHP eval(base64_decode Backdoor Payload"; flow:established,to_server; content:"base64_decode"; nocase; http_uri; classtype:trojan-activity; priority:1; sid:100065; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP PHP base64_decode Backdoor Blocked"; flow:established,to_server; content:"base64_decode"; nocase; http_uri; classtype:trojan-activity; priority:1; sid:100066; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 8. SPAMHAUS DROP LIST, FEODO BOTNET C2 & MALICIOUS REPUTATION
+# ------------------------------------------------------------------------------
+alert ip [177.37.163.59,190.65.88.160,114.34.158.54,198.51.100.45,194.26.29.112] any -> any any (msg:"SPAMHAUS DROP Spamlist TMC Drop / Botnet Attacker Inbound"; classtype:misc-attack; priority:1; sid:100071; rev:1;)
+drop ip [177.37.163.59,190.65.88.160,114.34.158.54,198.51.100.45,194.26.29.112] any -> any any (msg:"IPS-DROP SPAMHAUS DROP Listed Malicious IP Blocked"; classtype:misc-attack; priority:1; sid:100072; rev:1;)
+
+alert ip [185.220.101.5,103.203.57.10] any -> any any (msg:"ATTACK-C2 Feodo/Tor Malicious C2 Node Communication"; classtype:trojan-activity; priority:1; sid:100073; rev:1;)
+drop ip [185.220.101.5,103.203.57.10] any -> any any (msg:"IPS-DROP Feodo/Tor Malicious C2 Node Blocked"; classtype:trojan-activity; priority:1; sid:100074; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 9. RECONNAISSANCE & PORT SCANS - MITRE T1046
+# ------------------------------------------------------------------------------
+# Multi-port scans (> 5 unique destination ports) are enforced via core/anomaly_detector.py (SID 9000005)
+# so 1-5 port checks are permitted without false-positive blocking.
+# alert tcp any any -> any any (msg:"SCAN NMAP -sS SYN Stealth Scan Detected"; flags:S,12; window:1024; threshold:type threshold, track by_src, count 3, seconds 10; classtype:attempted-recon; priority:2; sid:100081; rev:1;)
+# drop tcp any any -> any any (msg:"IPS-DROP NMAP -sS SYN Stealth Scan Blocked"; flags:S,12; window:1024; threshold:type threshold, track by_src, count 5, seconds 10; classtype:attempted-recon; priority:2; sid:100082; rev:1;)
+# alert tcp any any -> any any (msg:"SCAN Nmap Xmas Tree Scan Anomalous Flags"; flags:FPU,12; classtype:attempted-recon; priority:2; sid:100083; rev:1;)
+# drop tcp any any -> any any (msg:"IPS-DROP Nmap Xmas Tree Scan Dropped"; flags:FPU,12; classtype:attempted-recon; priority:2; sid:100084; rev:1;)
+# alert tcp any any -> any any (msg:"SCAN Nmap NULL Scan Zero TCP Flags set"; flags:0,12; classtype:attempted-recon; priority:2; sid:100085; rev:1;)
+# drop tcp any any -> any any (msg:"IPS-DROP Nmap NULL Scan Dropped"; flags:0,12; classtype:attempted-recon; priority:2; sid:100086; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 10. AUTHENTICATION & BRUTE FORCE - MITRE T1110
+# ------------------------------------------------------------------------------
+alert tcp any any -> any 22 (msg:"ATTACK-AUTH Potential SSH Brute Force Inbound"; flow:to_server,established; content:"SSH-"; nocase; threshold:type both, track by_src, count 5, seconds 30; classtype:attempted-admin; priority:1; sid:100091; rev:1;)
+drop tcp any any -> any 22 (msg:"IPS-DROP SSH Brute Force Threshold Exceeded - Dropping Packets"; flow:to_server,established; threshold:type both, track by_src, count 10, seconds 60; classtype:attempted-admin; priority:1; sid:100092; rev:1;)
+
+alert tcp any any -> any 21 (msg:"ATTACK-AUTH FTP Login Brute Force Inbound"; flow:to_server,established; content:"USER "; nocase; threshold:type both, track by_src, count 5, seconds 30; classtype:attempted-admin; priority:2; sid:100093; rev:1;)
+drop tcp any any -> any 21 (msg:"IPS-DROP FTP Brute Force Threshold Exceeded"; flow:to_server,established; threshold:type both, track by_src, count 10, seconds 60; classtype:attempted-admin; priority:2; sid:100094; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 11. SMB EXPLOITS: DOUBLEPULSAR & ETERNALBLUE - MITRE T1210
+# ------------------------------------------------------------------------------
+alert smb any any -> any [139,445] (msg:"EXPLOIT DoublePulsar Backdoor Ping Probe (Multiplex ID 0x51)"; flow:to_server,established; content:"|ff|SMB"; content:"|51 00|"; distance:25; within:2; classtype:trojan-activity; priority:1; sid:100101; rev:1;)
+drop smb any any -> any [139,445] (msg:"IPS-DROP DoublePulsar Backdoor Installation Probe Blocked"; flow:to_server,established; content:"|ff|SMB"; content:"|51 00|"; distance:25; within:2; classtype:trojan-activity; priority:1; sid:100102; rev:1;)
+
+alert smb any any -> any [139,445] (msg:"EXPLOIT EternalBlue SMB Remote Code Execution (MS17-010)"; flow:to_server,established; content:"|ff|SMB|25|"; depth:5; offset:4; classtype:attempted-admin; priority:1; sid:100103; rev:1;)
+drop smb any any -> any [139,445] (msg:"IPS-DROP EternalBlue MS17-010 Exploit Blocked"; flow:to_server,established; content:"|ff|SMB|25|"; depth:5; offset:4; classtype:attempted-admin; priority:1; sid:100104; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 12. ENCRYPTED COMMAND & CONTROL (C2) - TLS JA3 / JA4
+# ------------------------------------------------------------------------------
+alert tls any any -> any 443 (msg:"MALWARE Cobalt Strike HTTPS C2 Beacon JA3 Fingerprint Match"; flow:established,to_server; ja3.hash; content:"e684f7d40916b16ce0263d8e191bbfdc"; classtype:command-and-control; priority:1; sid:100111; rev:1;)
+drop tls any any -> any 443 (msg:"IPS-DROP Cobalt Strike HTTPS C2 Beacon Blocked"; flow:established,to_server; ja3.hash; content:"e684f7d40916b16ce0263d8e191bbfdc"; classtype:command-and-control; priority:1; sid:100112; rev:1;)
+
+alert tls any any -> any 443 (msg:"MALWARE Metasploit Reverse HTTPS JA3 Fingerprint Match"; flow:established,to_server; ja3.hash; content:"72a589da586844d7f0818ce684948eea"; classtype:command-and-control; priority:1; sid:100113; rev:1;)
+drop tls any any -> any 443 (msg:"IPS-DROP Metasploit Reverse HTTPS C2 Blocked"; flow:established,to_server; ja3.hash; content:"72a589da586844d7f0818ce684948eea"; classtype:command-and-control; priority:1; sid:100114; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 13. WEB APPLICATION FIREWALL (WAF) - RECON SCANNERS & INJECTIONS
+# ------------------------------------------------------------------------------
+alert http any any -> any any (msg:"WAF-PROBE Automated Vulnerability Scanner User-Agent (Nikto/Sqlmap)"; flow:established,to_server; content:"nikto"; nocase; classtype:attempted-recon; priority:1; sid:100201; rev:1;)
+drop http any any -> any any (msg:"WAF-DROP Automated Scanner Nikto Blocked"; flow:established,to_server; content:"nikto"; nocase; classtype:attempted-recon; priority:1; sid:100202; rev:1;)
+
+alert http any any -> any any (msg:"WAF-PROBE SQL Injection Scanner Sqlmap Detected"; flow:established,to_server; content:"sqlmap"; nocase; classtype:web-application-attack; priority:1; sid:100203; rev:1;)
+drop http any any -> any any (msg:"WAF-DROP SQLMap Active Injection Probe Blocked"; flow:established,to_server; content:"sqlmap"; nocase; classtype:web-application-attack; priority:1; sid:100204; rev:1;)
+
+alert http any any -> any any (msg:"WAF-PROBE Web Directory Enumeration (Dirbuster/Gobuster)"; flow:established,to_server; content:"gobuster"; nocase; classtype:attempted-recon; priority:2; sid:100205; rev:1;)
+drop http any any -> any any (msg:"WAF-DROP Gobuster Enumeration Sweep Dropped"; flow:established,to_server; content:"gobuster"; nocase; classtype:attempted-recon; priority:2; sid:100206; rev:1;)
+
+alert http any any -> any any (msg:"WAF-ATTACK HTTP Request Header Injection / CRLF Splitting"; flow:established,to_server; content:"%0d%0a"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100207; rev:1;)
+drop http any any -> any any (msg:"WAF-DROP HTTP CRLF Header Injection Blocked"; flow:established,to_server; content:"%0d%0a"; nocase; http_uri; classtype:web-application-attack; priority:1; sid:100208; rev:1;)
+
+
+# ------------------------------------------------------------------------------
+# 15. ADVANCED BRUTE FORCE & CREDENTIAL STUFFING
+# ------------------------------------------------------------------------------
+alert tcp any any -> any 3389 (msg:"ATTACK-AUTH RDP Remote Desktop Brute Force Inbound"; flow:to_server,established; threshold:type both, track by_src, count 5, seconds 30; classtype:attempted-admin; priority:1; sid:100241; rev:1;)
+drop tcp any any -> any 3389 (msg:"IPS-DROP RDP Brute Force Threshold Exceeded - Dropping"; flow:to_server,established; threshold:type both, track by_src, count 8, seconds 60; classtype:attempted-admin; priority:1; sid:100242; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-AUTH Web Login Brute Force / Credential Stuffing"; flow:established,to_server; content:"POST"; depth:4; content:"/login"; nocase; http_uri; threshold:type both, track by_src, count 5, seconds 30; classtype:attempted-admin; priority:1; sid:100243; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP Web Login Brute Force Dropped"; flow:established,to_server; content:"POST"; depth:4; content:"/login"; nocase; http_uri; threshold:type both, track by_src, count 8, seconds 60; classtype:attempted-admin; priority:1; sid:100244; rev:1;)
+
+alert http any any -> any any (msg:"ATTACK-AUTH WordPress XML-RPC Brute Force Amplification"; flow:established,to_server; content:"xmlrpc.php"; nocase; http_uri; content:"system.multicall"; nocase; classtype:attempted-admin; priority:1; sid:100245; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP WordPress XML-RPC Amplification Blocked"; flow:established,to_server; content:"xmlrpc.php"; nocase; http_uri; content:"system.multicall"; nocase; classtype:attempted-admin; priority:1; sid:100246; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 16. MALICIOUS PAYLOADS: SHELLCODE & DESERIALIZATION
+# ------------------------------------------------------------------------------
+alert ip any any -> any any (msg:"MALWARE Shellcode NOP Sled Memory Corruption Buffer"; content:"|90 90 90 90 90 90 90 90|"; classtype:attempted-admin; priority:1; sid:100261; rev:1;)
+drop ip any any -> any any (msg:"IPS-DROP NOP Sled Shellcode Buffer Dropped"; content:"|90 90 90 90 90 90 90 90|"; classtype:attempted-admin; priority:1; sid:100262; rev:1;)
+
+alert tcp any any -> any any (msg:"EXPLOIT Java Serialized Object Remote Code Execution (ysoserial)"; content:"|ac ed 00 05|"; classtype:attempted-admin; priority:1; sid:100263; rev:1;)
+drop tcp any any -> any any (msg:"IPS-DROP Java Serialized Object Exploit Blocked"; content:"|ac ed 00 05|"; classtype:attempted-admin; priority:1; sid:100264; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 17. ZERO TRUST NETWORK ACCESS (ZTNA) POLICY ENFORCEMENT
+# ------------------------------------------------------------------------------
+alert tcp any any -> 192.168.20.0/24 23 (msg:"ZTNA-VIOLATION Insecure Telnet Port 23 Access to Secure Zone"; flow:to_server,established; classtype:policy-violation; priority:1; sid:100281; rev:2;)
+drop tcp any any -> 192.168.20.0/24 23 (msg:"ZTNA-DROP Telnet Access to Secure Zone Prohibited"; flow:to_server,established; classtype:policy-violation; priority:1; sid:100282; rev:2;)
+
+alert tcp any any -> 192.168.20.0/24 5900 (msg:"ZTNA-VIOLATION Insecure VNC Remote Desktop Access to Secure Zone"; flow:to_server,established; classtype:policy-violation; priority:1; sid:100283; rev:2;)
+drop tcp any any -> 192.168.20.0/24 5900 (msg:"ZTNA-DROP VNC Access to Secure Zone Prohibited"; flow:to_server,established; classtype:policy-violation; priority:1; sid:100284; rev:2;)
+
+alert tcp any any -> 192.168.20.0/24 [1433,3306,5432,27017] (msg:"ZTNA-VIOLATION Direct Database Port Probe from External WAN"; flow:to_server,established; classtype:policy-violation; priority:1; sid:100285; rev:2;)
+drop tcp any any -> 192.168.20.0/24 [1433,3306,5432,27017] (msg:"ZTNA-DROP External Database Access to Secure Zone Blocked"; flow:to_server,established; classtype:policy-violation; priority:1; sid:100286; rev:2;)
+
+# ------------------------------------------------------------------------------
+# 18. DENIAL OF SERVICE (DoS) & DISTRIBUTED DoS (DDoS) DEFENSE
+# ------------------------------------------------------------------------------
+# ICMP Ping Flood Detection (Requires high packet volume e.g. ping -f / hping3 -1 --flood)
+alert icmp any any -> any any (msg:"ATTACK-DOS Volumetric ICMP Ping Flood Detected"; threshold:type threshold, track by_src, count 25, seconds 3; classtype:denial-of-service; priority:1; sid:100301; rev:1;)
+drop icmp any any -> any any (msg:"IPS-DROP Volumetric ICMP Ping Flood Blocked"; threshold:type threshold, track by_src, count 35, seconds 3; classtype:denial-of-service; priority:1; sid:100302; rev:1;)
+
+# TCP SYN Flood Detection (Requires sustained SYN packets e.g. hping3 -S / SYN flood)
+alert tcp any any -> any any (msg:"ATTACK-DOS Volumetric TCP SYN Flood Detected"; flags:S; threshold:type threshold, track by_src, count 25, seconds 3; classtype:denial-of-service; priority:1; sid:100303; rev:5;)
+drop tcp any any -> any any (msg:"IPS-DROP Volumetric TCP SYN Flood Blocked"; flags:S; threshold:type threshold, track by_src, count 35, seconds 3; classtype:denial-of-service; priority:1; sid:100304; rev:5;)
+
+# UDP Packet Flood Detection (Requires volumetric UDP flood on non-standard ports, excludes QUIC/DNS/DHCP/NTP)
+alert udp any ![53,67,68,123,443] -> any ![53,67,68,123,443] (msg:"ATTACK-DOS High-Rate UDP Flood Detected"; threshold:type threshold, track by_src, count 80, seconds 3; classtype:denial-of-service; priority:1; sid:100305; rev:2;)
+drop udp any ![53,67,68,123,443] -> any ![53,67,68,123,443] (msg:"IPS-DROP High-Rate UDP Flood Blocked"; threshold:type threshold, track by_src, count 150, seconds 3; classtype:denial-of-service; priority:1; sid:100306; rev:2;)
+
+# Specific hping3 TCP SYN Probe Detection (hping3 default window size is 512)
+alert tcp any any -> any any (msg:"ATTACK-DOS hping3 TCP SYN Probe Detected (Window 512)"; flags:S; window:512; threshold:type threshold, track by_src, count 3, seconds 5; classtype:denial-of-service; priority:1; sid:100307; rev:3;)
+drop tcp any any -> any any (msg:"IPS-DROP hping3 TCP SYN Flood Blocked (Window 512)"; flags:S; window:512; threshold:type threshold, track by_src, count 5, seconds 5; classtype:denial-of-service; priority:1; sid:100308; rev:3;)
+

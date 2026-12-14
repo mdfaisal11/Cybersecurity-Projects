@@ -1,0 +1,238 @@
+# ==============================================================================
+# Custom Suricata Rules for Network Infrastructure Cybersecurity Project
+# Covers: IDS/IPS Modes, Scans, Brute Force, Web Attacks, Exploits, JA3, Files
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. NMAP & RECONNAISSANCE SCANNING
+# ------------------------------------------------------------------------------
+# Port scanning is accurately tracked by unique destination ports (> 5 ports) in core/anomaly_detector.py (SID 9000005).
+# Scanning 1-5 ports is ignored; scanning > 5 ports at once triggers inline drop, quarantine, and termination.
+# alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL SCAN NMAP -sS SYN Stealth Scan Detected"; flags:S,12; window:1024; threshold:type threshold, track by_src, count 3, seconds 10; classtype:attempted-recon; sid:1000001; rev:1;)
+# alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL SCAN Nmap Xmas Tree Scan Anomalous Flags"; flags:FPU,12; classtype:attempted-recon; sid:1000002; rev:1;)
+# alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL SCAN Nmap NULL Scan Zero TCP Flags"; flags:0,12; classtype:attempted-recon; sid:1000003; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 2. SSH BRUTE FORCE ATTACK WITH THRESHOLDING
+# ------------------------------------------------------------------------------
+# In IDS mode: raises alert when repeated SSH connections occur from one source
+# In IPS mode: drops packets after threshold is exceeded
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"LOCAL AUTH Potential SSH Brute Force Inbound"; flow:to_server,established; content:"SSH-"; nocase; threshold:type both, track by_src, count 5, seconds 30; classtype:attempted-admin; sid:1000010; rev:2;)
+
+# Inline IPS Drop rule for SSH brute force
+drop tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"LOCAL IPS DROP SSH Brute Force Rate Exceeded"; flow:to_server,established; threshold:type both, track by_src, count 10, seconds 60; classtype:attempted-admin; sid:1000011; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 3. WEB ATTACKS: SQL INJECTION & COMMAND INJECTION ON DMZ HTTP SERVERS
+# ------------------------------------------------------------------------------
+# Generic SQL Injection in HTTP Request URI or Body
+alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:"LOCAL WEB-ATTACK SQL Injection - UNION SELECT detected"; flow:established,to_server; http.uri; content:"union"; nocase; content:"select"; nocase; distance:1; classtype:web-application-attack; sid:1000020; rev:1;)
+
+# SQL Injection Boolean Tautology (OR 1=1 / OR 'a'='a')
+alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:"LOCAL WEB-ATTACK SQL Injection Boolean Tautology (' OR 1=1)"; flow:established,to_server; http.uri; content:"or"; nocase; content:"1=1"; nocase; distance:1; classtype:web-application-attack; sid:1000021; rev:1;)
+
+# Time-based blind SQL Injection
+alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:"LOCAL WEB-ATTACK SQL Injection Benchmark/Sleep Injection"; flow:established,to_server; http.uri; content:"sleep("; nocase; classtype:web-application-attack; sid:1000022; rev:1;)
+
+# Remote Command Injection on Web Server
+alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:"LOCAL WEB-ATTACK Remote Command Injection (/bin/sh or cmd.exe)"; flow:established,to_server; http.uri; content:"/bin/sh"; nocase; classtype:web-application-attack; sid:1000023; rev:1;)
+
+# Apache Log4j JNDI Remote Code Execution (CVE-2021-44228)
+alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:"LOCAL EXPLOIT Apache Log4j JNDI RCE (${jndi:ldap})"; flow:established,to_server; content:"${jndi:"; nocase; classtype:attempted-admin; sid:1000024; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 4. SMB & EXPLOIT DETECTION (DoublePulsar & EternalBlue)
+# ------------------------------------------------------------------------------
+# SMB DoublePulsar Backdoor Ping / Multiplex ID Check (from Kibana dashboard)
+alert smb $EXTERNAL_NET any -> $HOME_NET [139,445] (msg:"LOCAL EXPLOIT DoublePulsar Backdoor Ping Probe (Multiplex ID 0x51)"; flow:to_server,established; content:"|ff|SMB"; content:"|51 00|"; distance:25; within:2; classtype:trojan-activity; sid:1000030; rev:1;)
+
+# EternalBlue MS17-010 Transaction Secondary SMB Probe
+alert smb $EXTERNAL_NET any -> $HOME_NET [139,445] (msg:"LOCAL EXPLOIT MS17-010 SMB Remote Code Execution Attempt"; flow:to_server,established; content:"|ff|SMB"; content:"|25 00|"; distance:4; within:2; classtype:attempted-admin; sid:1000031; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 5. ENCRYPTED TRAFFIC & TLS JA3 FINGERPRINTING
+# ------------------------------------------------------------------------------
+# Cobalt Strike HTTPS C2 Beacon JA3 Fingerprint
+alert tls $HOME_NET any -> $EXTERNAL_NET 443 (msg:"LOCAL MALWARE Cobalt Strike HTTPS C2 Beacon JA3 Match"; flow:established,to_server; ja3.hash; content:"e684f7d40916b16ce0263d8e191bbfdc"; classtype:command-and-control; sid:1000040; rev:2;)
+
+# Metasploit Meterpreter Reverse HTTPS JA3 Fingerprint
+alert tls $HOME_NET any -> $EXTERNAL_NET 443 (msg:"LOCAL MALWARE Metasploit Reverse HTTPS JA3 Match"; flow:established,to_server; ja3.hash; content:"72a589da586844d7f0818ce684948eea"; classtype:command-and-control; sid:1000041; rev:1;)
+
+# Suspicious Dynamic DNS / DGA Domain in TLS SNI
+alert tls $HOME_NET any -> $EXTERNAL_NET 443 (msg:"LOCAL POLICY TLS SNI Query to Dynamic DNS Provider"; flow:to_server,established; tls.sni; content:".duckdns.org"; endswith; classtype:bad-unknown; sid:1000042; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 6. FILE EXTRACTION & MALWARE CARVING
+# ------------------------------------------------------------------------------
+# Executable file transferred over HTTP (triggers file extraction & SHA256 hashing)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL FILE Inbound Windows PE Executable Download"; flow:established,to_client; file.name; content:".exe"; nocase; endswith; filestore; classtype:successful-recon-limited; sid:1000050; rev:1;)
+
+# Malicious PowerShell script download
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL FILE Inbound PowerShell Script Download"; flow:established,to_client; file.name; content:".ps1"; nocase; endswith; filestore; classtype:bad-unknown; sid:1000051; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 7. DNS ANOMALIES & TUNNELING
+# ------------------------------------------------------------------------------
+# Excessively long DNS query name (DNS Tunneling / Exfiltration heuristic)
+alert dns $HOME_NET any -> $DNS_SERVERS 53 (msg:"LOCAL DNS Anomalously Long Query Name - Possible Tunneling"; flow:to_server; dns.query; pcre:"/^[a-zA-Z0-9]{45,}\./"; classtype:bad-unknown; sid:1000060; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 8. ICMP RECONNAISSANCE & ECHO PROBES
+# ------------------------------------------------------------------------------
+alert icmp any any -> any any (msg:"LOCAL ICMP Echo Request (Ping Probe Detected)"; itype:8; icode:0; threshold:type threshold, track by_src, count 10, seconds 3; classtype:attempted-recon; priority:3; sid:1000070; rev:2;)
+
+# ------------------------------------------------------------------------------
+# 9. DENIAL OF SERVICE (DoS) & FLOOD DEFENSE (ICMP, SYN, UDP)
+# ------------------------------------------------------------------------------
+# ICMP Ping Flood Detection (Requires high packet volume e.g. ping -f / hping3 -1 --flood)
+alert icmp any any -> any any (msg:"DOS ICMP Ping Flood Inbound Detected"; threshold:type threshold, track by_src, count 15, seconds 3; classtype:denial-of-service; priority:1; sid:1000080; rev:1;)
+drop icmp any any -> any any (msg:"IPS-DROP ICMP Ping Flood Volumetric Attack Blocked"; threshold:type threshold, track by_src, count 25, seconds 3; classtype:denial-of-service; priority:1; sid:1000081; rev:1;)
+
+# TCP SYN Flood Detection (Requires sustained SYN packets e.g. hping3 -S / SYN flood)
+alert tcp any any -> any any (msg:"DOS TCP SYN Flood Inbound Detected"; flags:S; threshold:type threshold, track by_src, count 25, seconds 3; classtype:denial-of-service; priority:1; sid:1000082; rev:5;)
+drop tcp any any -> any any (msg:"IPS-DROP TCP SYN Flood Attack Blocked"; flags:S; threshold:type threshold, track by_src, count 35, seconds 3; classtype:denial-of-service; priority:1; sid:1000083; rev:5;)
+
+# UDP Packet Flood Detection (Requires volumetric UDP flood on non-standard ports, excludes QUIC/DNS/DHCP/NTP)
+alert udp any ![53,67,68,123,443] -> any ![53,67,68,123,443] (msg:"DOS UDP Flood Inbound Detected"; threshold:type threshold, track by_src, count 80, seconds 3; classtype:denial-of-service; priority:1; sid:1000084; rev:2;)
+drop udp any ![53,67,68,123,443] -> any ![53,67,68,123,443] (msg:"IPS-DROP UDP Flood Attack Blocked"; threshold:type threshold, track by_src, count 150, seconds 3; classtype:denial-of-service; priority:1; sid:1000085; rev:2;)
+
+# Specific hping3 TCP SYN Probe Detection (hping3 default window size is 512; require >= 3 probes to ignore stray single packets)
+alert tcp any any -> any any (msg:"DOS hping3 TCP SYN Probe Detected (Window 512)"; flags:S; window:512; threshold:type threshold, track by_src, count 3, seconds 5; classtype:denial-of-service; priority:1; sid:1000086; rev:5;)
+drop tcp any any -> any any (msg:"IPS-DROP hping3 TCP SYN Flood Blocked (Window 512)"; flags:S; window:512; threshold:type threshold, track by_src, count 3, seconds 5; classtype:denial-of-service; priority:1; sid:1000087; rev:5;)
+
+# ------------------------------------------------------------------------------
+# 10. NETWORK INFRASTRUCTURE DEFENSE (ATTACKS 1-10)
+# ------------------------------------------------------------------------------
+# 1. Distributed Denial-of-Service (DDoS)
+alert tcp any any -> any any (msg:"INFRA-DDOS Volumetric TCP SYN Flood - Botnet Traffic"; flags:S; threshold:type threshold, track by_src, count 20, seconds 5; classtype:denial-of-service; priority:1; sid:1000101; rev:3;)
+drop tcp any any -> any any (msg:"IPS-DROP INFRA-DDOS Volumetric TCP SYN Flood Blocked"; flags:S; threshold:type threshold, track by_src, count 35, seconds 5; classtype:denial-of-service; priority:1; sid:1000102; rev:3;)
+alert udp $EXTERNAL_NET [53,123,1900] -> $HOME_NET any (msg:"INFRA-DDOS Amplification Reflection Probe Inbound"; threshold:type threshold, track by_src, count 80, seconds 2; classtype:denial-of-service; priority:1; sid:1000103; rev:3;)
+
+# 2. Man-in-the-Middle (MitM)
+# Disabled generic Location: http:// rules — normal HTTP 301/302 redirects and NCSI checks trigger false positives
+# alert http any any -> any any (msg:"INFRA-MITM SSL-Strip Insecure HTTP Location Downgrade"; content:"Location: http://"; nocase; classtype:attempted-admin; priority:1; sid:1000104; rev:1;)
+# drop http any any -> any any (msg:"IPS-DROP INFRA-MITM SSL-Strip Downgrade Blocked"; content:"Location: http://"; nocase; classtype:attempted-admin; priority:1; sid:1000105; rev:1;)
+alert http any any -> any any (msg:"INFRA-MITM Rogue Proxy Forwarded Header Injection (X-Forwarded-Host)"; content:"X-Forwarded-Host:"; nocase; classtype:attempted-recon; priority:2; sid:1000106; rev:1;)
+
+# 3. ARP Spoofing (ARP Poisoning)
+# Real MAC conflicts and continuous poisoning are accurately detected in core/anomaly_detector.py (SID 9000010)
+# without falsely flagging normal broadcast ARP chatter from legitimate LAN devices.
+# alert arp ![192.168.20.1,192.168.20.101,192.168.1.254,192.168.1.76] any -> any any (msg:"INFRA-ARP MITM ARP Poisoning / Gratuitous Reply Flood"; threshold:type threshold, track by_src, count 15, seconds 3; classtype:attempted-admin; priority:1; sid:1000107; rev:2;)
+# drop arp ![192.168.20.1,192.168.20.101,192.168.1.254,192.168.1.76] any -> any any (msg:"IPS-DROP INFRA-ARP Poisoning Flood Blocked"; threshold:type threshold, track by_src, count 25, seconds 3; classtype:attempted-admin; priority:1; sid:1000108; rev:2;)
+
+# 4. DNS Spoofing (DNS Cache Poisoning)
+# Domain-aware & resolver-aware DNS spoofing detection is handled cleanly in core/anomaly_detector.py (SID 9000017)
+# plus targeted domain rules SID 1000170-1000177 below, avoiding false positives on local .lan/.local or adblock DNS.
+# alert dns any 53 -> any any (msg:"INFRA-DNS Spoofing Poisoned Redirect to 0.0.0.0"; content:"|00 04 00 00 00 00|"; classtype:bad-unknown; priority:1; sid:1000109; rev:2;)
+# drop dns any 53 -> any any (msg:"IPS-DROP INFRA-DNS Spoofing Poisoned Answer Blocked (0.0.0.0)"; content:"|00 04 00 00 00 00|"; classtype:bad-unknown; priority:1; sid:1000110; rev:2;)
+# alert dns any 53 -> any any (msg:"INFRA-DNS Spoofing Poisoned Redirect to Loopback (127.0.0.1)"; content:"|00 04 7f 00 00 01|"; classtype:bad-unknown; priority:1; sid:1000135; rev:2;)
+# drop dns any 53 -> any any (msg:"IPS-DROP INFRA-DNS Spoofing Poisoned Answer Blocked (127.0.0.1)"; content:"|00 04 7f 00 00 01|"; classtype:bad-unknown; priority:1; sid:1000136; rev:2;)
+# alert dns any 53 -> any any (msg:"INFRA-DNS Spoofing Poisoned Redirect to Rogue Host IP"; content:"|00 04 c0 a8 14|"; classtype:bad-unknown; priority:1; sid:1000160; rev:2;)
+# drop dns any 53 -> any any (msg:"IPS-DROP INFRA-DNS Spoofing Poisoned Answer to Rogue Host Blocked"; content:"|00 04 c0 a8 14|"; classtype:bad-unknown; priority:1; sid:1000161; rev:2;)
+# alert dns any 53 -> any any (msg:"INFRA-DNS Spoofing Poisoned Redirect to Rogue Private Host"; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000162; rev:2;)
+# drop dns any 53 -> any any (msg:"IPS-DROP INFRA-DNS Spoofing Poisoned Answer to Rogue Private Host Blocked"; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000163; rev:2;)
+# drop dns any 53 -> any any (msg:"IPS-DROP DNS Spoofing - testsite.com Redirection Blocked"; dns.query; content:"testsite.com"; nocase; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000164; rev:1;)
+# alert dns any 53 -> any any (msg:"ATTACK-DNS Spoofing - testsite.com Redirection Alert"; dns.query; content:"testsite.com"; nocase; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000165; rev:1;)
+# drop dns any 53 -> any any (msg:"IPS-DROP DNS Spoofing - youtube.com Redirection Blocked"; dns.query; content:"youtube.com"; nocase; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000166; rev:1;)
+# alert dns any 53 -> any any (msg:"ATTACK-DNS Spoofing - youtube.com Redirection Alert"; dns.query; content:"youtube.com"; nocase; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000167; rev:1;)
+
+# 5. Packet Sniffing (Eavesdropping / Cleartext Credentials)
+alert tcp any any -> any 23 (msg:"INFRA-SNIFF Cleartext Telnet Session (Credentials Exposed to Eavesdropping)"; flow:to_server,established; classtype:policy-violation; priority:2; sid:1000111; rev:2;)
+alert tcp any any -> any 21 (msg:"INFRA-SNIFF Cleartext FTP Password Inbound (Exposed to Sniffing)"; content:"PASS "; nocase; classtype:policy-violation; priority:2; sid:1000112; rev:1;)
+alert http any any -> any any (msg:"INFRA-SNIFF HTTP Cleartext Basic Authentication Token"; content:"Authorization: Basic"; nocase; classtype:policy-violation; priority:2; sid:1000113; rev:1;)
+
+# 6. IP Spoofing (Martian / Forged Ingress Address)
+alert ip 127.0.0.0/8 any -> any any (msg:"INFRA-SPOOF Ingress Martian Loopback IP Arriving on Network Interface"; classtype:bad-unknown; priority:1; sid:1000114; rev:1;)
+drop ip 127.0.0.0/8 any -> any any (msg:"IPS-DROP INFRA-SPOOF Ingress Martian Loopback IP Blocked"; classtype:bad-unknown; priority:1; sid:1000115; rev:1;)
+
+# 7. Session Hijacking (TCP Session Hijacking)
+alert http any any -> any any (msg:"INFRA-HIJACK Insecure Session Cookie Transferred in URL Query String"; http.uri; content:"sessionid="; nocase; classtype:attempted-user; priority:1; sid:1000116; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP INFRA-HIJACK Insecure Session Token in URL Blocked"; http.uri; content:"sessionid="; nocase; classtype:attempted-user; priority:1; sid:1000117; rev:1;)
+# Volumetric RST flood is handled with rate-limiting in core/anomaly_detector.py
+# alert tcp any any -> any any (msg:"INFRA-HIJACK TCP RST Connection Teardown Injection"; flags:R; threshold:type threshold, track by_src, count 8, seconds 2; classtype:attempted-admin; priority:1; sid:1000118; rev:1;)
+
+# 8. Port Scanning & Network Reconnaissance
+# Disabled single-packet FIN detection: Normal TCP connection teardown sends FIN+ACK.
+# Multi-port reconnaissance is accurately tracked and detected by core/anomaly_detector.py
+# alert tcp any any -> any any (msg:"INFRA-SCAN TCP FIN Stealth Scan Detected (No SYN/ACK)"; flags:F,12; classtype:attempted-recon; priority:2; sid:1000119; rev:1;)
+# drop tcp any any -> any any (msg:"IPS-DROP INFRA-SCAN TCP FIN Stealth Scan Blocked"; flags:F,12; classtype:attempted-recon; priority:2; sid:1000120; rev:1;)
+# alert tcp any any -> any any (msg:"INFRA-SCAN TCP ACK Firewall Evasion Probe"; flags:A,12; threshold:type threshold, track by_src, count 5, seconds 3; classtype:attempted-recon; priority:2; sid:1000121; rev:1;)
+
+# 9. Evil Twin / Rogue Access Point / Rogue DHCP (Exclude legitimate gateway, VMware, and Hyper-V/WSL DHCP servers; engine also excludes .1/.2/.254 & discovered infra DHCP dynamically)
+alert udp ![192.168.20.1,192.168.20.2,192.168.20.254,192.168.1.1,192.168.1.2,192.168.1.254,172.22.16.1] 67 -> any 68 (msg:"INFRA-ROGUE Rogue DHCP Server Offer Detected on Network"; classtype:policy-violation; priority:1; sid:1000122; rev:3;)
+drop udp ![192.168.20.1,192.168.20.2,192.168.20.254,192.168.1.1,192.168.1.2,192.168.1.254,172.22.16.1] 67 -> any 68 (msg:"IPS-DROP INFRA-ROGUE Rogue DHCP Server Offer Suppressed"; classtype:policy-violation; priority:1; sid:1000123; rev:3;)
+
+# 10. VLAN Hopping
+# Note: 802.1Q Double Tagging VLAN Hopping is detected & dropped via L2 protocol inspection in core/anomaly_detector.py
+
+# ------------------------------------------------------------------------------
+# 11. OWASP TOP 10 (2025/2021) APPLICATION SECURITY DEFENSE
+# ------------------------------------------------------------------------------
+# A01:2025 - Broken Access Control
+alert http any any -> any any (msg:"OWASP-A01 Path Traversal /etc/shadow Access Attempt"; http.uri; content:"/etc/shadow"; nocase; classtype:attempted-admin; priority:1; sid:1000130; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP OWASP-A01 Path Traversal /etc/shadow Blocked"; http.uri; content:"/etc/shadow"; nocase; classtype:attempted-admin; priority:1; sid:1000131; rev:1;)
+alert http any any -> any any (msg:"OWASP-A01 IDOR Unauthorized Admin API Access"; http.uri; content:"/api/admin/users"; nocase; classtype:attempted-admin; priority:1; sid:1000132; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP OWASP-A01 IDOR Unauthorized Admin Access Blocked"; http.uri; content:"/api/admin/users"; nocase; classtype:attempted-admin; priority:1; sid:1000133; rev:1;)
+
+# A02:2025 - Security Misconfiguration
+alert http any any -> any any (msg:"OWASP-A02 Server Status Diagnostic Page Exposed"; http.uri; content:"/server-status"; nocase; classtype:policy-violation; priority:2; sid:1000134; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP OWASP-A02 Server Status Disclosure Blocked"; http.uri; content:"/server-status"; nocase; classtype:policy-violation; priority:2; sid:1000180; rev:1;)
+
+# A03:2025 - Software Supply Chain Failures
+alert http any any -> any any (msg:"OWASP-A03 Malicious Supply Chain Curl-Pipe-Bash Pipeline"; content:"curl "; nocase; content:"| bash"; nocase; classtype:attempted-admin; priority:1; sid:1000136; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP OWASP-A03 Malicious Curl-Pipe-Bash Blocked"; content:"curl "; nocase; content:"| bash"; nocase; classtype:attempted-admin; priority:1; sid:1000137; rev:1;)
+alert http any any -> any any (msg:"OWASP-A03 Malicious NPM Preinstall Script Download"; content:"preinstall"; nocase; content:"node-gyp"; nocase; classtype:trojan-activity; priority:1; sid:1000138; rev:1;)
+
+# A04:2025 - Cryptographic Failures
+# Disabled: Modern browsers use record version 03 01 for backwards compatibility
+# alert tls any any -> any any (msg:"OWASP-A04 Deprecated Insecure TLS 1.0 ClientHello Handshake"; content:"|03 01|"; depth:2; offset:9; classtype:policy-violation; priority:2; sid:1000139; rev:1;)
+
+# A05:2025 - Injection (NoSQL, LDAP, SQL, Command)
+alert http any any -> any any (msg:"OWASP-A05 NoSQL Injection Probe ($where / $ne)"; http.uri; content:"$where"; nocase; classtype:web-application-attack; priority:1; sid:1000140; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP OWASP-A05 NoSQL Injection Blocked"; http.uri; content:"$where"; nocase; classtype:web-application-attack; priority:1; sid:1000141; rev:1;)
+alert http any any -> any any (msg:"OWASP-A05 LDAP Injection Probe (objectClass=*)"; http.uri; content:"objectClass=*"; nocase; classtype:web-application-attack; priority:1; sid:1000142; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP OWASP-A05 LDAP Injection Blocked"; http.uri; content:"objectClass=*"; nocase; classtype:web-application-attack; priority:1; sid:1000143; rev:1;)
+
+# A06:2025 - Insecure Design
+# Specific scanner sweeps (Gobuster/Dirbuster) are covered in attack_prevention.rules (SID 100205)
+# alert http any any -> any any (msg:"OWASP-A06 Insecure Design - Mass Endpoint Enumeration Sweep"; http.uri; threshold:type threshold, track by_src, count 25, seconds 5; classtype:attempted-recon; priority:2; sid:1000144; rev:1;)
+
+# A07:2025 - Authentication Failures
+alert http any any -> any any (msg:"OWASP-A07 High-Frequency Credential Stuffing on Login API"; http.uri; content:"/api/auth/login"; nocase; threshold:type both, track by_src, count 5, seconds 20; classtype:attempted-admin; priority:1; sid:1000145; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP OWASP-A07 Credential Stuffing Blocked"; http.uri; content:"/api/auth/login"; nocase; threshold:type both, track by_src, count 8, seconds 20; classtype:attempted-admin; priority:1; sid:1000146; rev:1;)
+
+# A08:2025 - Software and Data Integrity Failures
+alert tcp any any -> any any (msg:"OWASP-A08 Java Serialized Object Insecure Deserialization (ysoserial)"; content:"|ac ed 00 05|"; classtype:attempted-admin; priority:1; sid:1000147; rev:1;)
+drop tcp any any -> any any (msg:"IPS-DROP OWASP-A08 Java Deserialization Exploit Blocked"; content:"|ac ed 00 05|"; classtype:attempted-admin; priority:1; sid:1000148; rev:1;)
+# alert tcp any any -> any any (msg:"OWASP-A08 Python Pickle Insecure Deserialization Payload"; content:"|80 04|"; classtype:attempted-admin; priority:1; sid:1000149; rev:1;)
+
+# A09:2025 - Security Logging and Alerting Failures
+alert http any any -> any any (msg:"OWASP-A09 Log Injection / Log Splitting via CRLF in Headers"; content:"%0d%0a"; nocase; http.uri; classtype:web-application-attack; priority:1; sid:1000150; rev:1;)
+drop http any any -> any any (msg:"IPS-DROP OWASP-A09 Log Injection Blocked"; content:"%0d%0a"; nocase; http.uri; classtype:web-application-attack; priority:1; sid:1000151; rev:1;)
+
+# A10:2025 - Mishandling of Exceptional Conditions
+alert http any any -> any any (msg:"OWASP-A10 Sensitive Application Stack Trace / Debug Exception Disclosed"; content:"Traceback (most recent call last):"; classtype:policy-violation; priority:2; sid:1000152; rev:1;)
+alert http any any -> any any (msg:"OWASP-A10 Java Exception Stack Trace Disclosed"; content:"java.lang.NullPointerException"; classtype:policy-violation; priority:2; sid:1000153; rev:1;)
+
+# ------------------------------------------------------------------------------
+# 12. DOMAIN-SPECIFIC ANTI-SPOOFING RULES (TESTSITE.COM & YOUTUBE.COM)
+# In IPS mode: Prevents and drops rogue/fake IP redirection.
+# In IDS mode: Alerts and allows / bypasses.
+# ------------------------------------------------------------------------------
+# testsite.com DNS Spoofing Protection (drops rogue redirection to private subnet or fake IPs)
+drop udp any 53 -> $HOME_NET any (msg:"IPS-DROP DNS Spoofing - Fake IP Redirection for testsite.com"; content:"testsite"; nocase; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000170; rev:2;)
+alert udp any 53 -> $HOME_NET any (msg:"ATTACK-DNS Spoofing - Fake IP Redirection for testsite.com"; content:"testsite"; nocase; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000171; rev:2;)
+# 10.x.x.x DNS spoofing is inspected on parsed A records in AnomalyDetector (avoids 3-byte |00 04 0a| TTL false positives)
+# drop udp any 53 -> $HOME_NET any (msg:"IPS-DROP DNS Spoofing - Rogue 10.x.x.x Redirection for testsite.com"; content:"testsite"; nocase; content:"|00 04 0a|"; classtype:bad-unknown; priority:1; sid:1000174; rev:1;)
+drop udp any 53 -> $HOME_NET any (msg:"IPS-DROP DNS Spoofing - Rogue 172.16.x.x Redirection for testsite.com"; content:"testsite"; nocase; content:"|00 04 ac 10|"; classtype:bad-unknown; priority:1; sid:1000175; rev:2;)
+
+# youtube.com DNS Spoofing Protection (drops rogue redirection to private subnet or fake IPs)
+drop udp any 53 -> $HOME_NET any (msg:"IPS-DROP DNS Spoofing - Fake IP Redirection for youtube.com"; content:"youtube"; nocase; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000172; rev:2;)
+alert udp any 53 -> $HOME_NET any (msg:"ATTACK-DNS Spoofing - Fake IP Redirection for youtube.com"; content:"youtube"; nocase; content:"|00 04 c0 a8|"; classtype:bad-unknown; priority:1; sid:1000173; rev:2;)
+# 10.x.x.x DNS spoofing is inspected on parsed A records in AnomalyDetector (avoids 3-byte |00 04 0a| TTL false positives)
+# drop udp any 53 -> $HOME_NET any (msg:"IPS-DROP DNS Spoofing - Rogue 10.x.x.x Redirection for youtube.com"; content:"youtube"; nocase; content:"|00 04 0a|"; classtype:bad-unknown; priority:1; sid:1000176; rev:1;)
+drop udp any 53 -> $HOME_NET any (msg:"IPS-DROP DNS Spoofing - Rogue 172.16.x.x Redirection for youtube.com"; content:"youtube"; nocase; content:"|00 04 ac 10|"; classtype:bad-unknown; priority:1; sid:1000177; rev:2;)
+
+
+
+
