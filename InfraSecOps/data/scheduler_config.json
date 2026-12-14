@@ -1,0 +1,10 @@
+{
+  "is_running": false,
+  "interval_minutes": 30,
+  "alert_threshold": 85.0,
+  "webhook_url": "https://hooks.slack.com/services/test/webhook",
+  "target_group": null,
+  "last_run_timestamp": "2026-11-17T13:39:41.193973+00:00",
+  "next_run_timestamp": null,
+  "total_runs_completed": 124
+}

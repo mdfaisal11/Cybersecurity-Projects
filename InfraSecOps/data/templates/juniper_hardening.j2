@@ -1,0 +1,21 @@
+---
+# Juniper Junos Security Hardening Baseline Playbook Template
+- name: Junos Hardening Baseline for {{ target_host }}
+  hosts: {{ target_host }}
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: 1. Terminate Insecure Daemons (Telnet and Plain HTTP)
+      junipernetworks.junos.junos_config:
+        lines:
+          - delete system services telnet
+          - delete system services web-management http
+          - set system services ssh protocol-version v2
+        comment: "SecOps hardening - baseline protocol lockdown"
+
+    - name: 2. Restrict SNMP to Read-Only or v3
+      junipernetworks.junos.junos_config:
+        lines:
+          - delete snmp community public
+        comment: "SecOps hardening - eliminate public community string"

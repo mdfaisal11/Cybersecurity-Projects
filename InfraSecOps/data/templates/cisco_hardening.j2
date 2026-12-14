@@ -1,0 +1,40 @@
+---
+# Cisco IOS/IOS-XE Security Hardening Baseline Playbook Template
+- name: Hardening Baseline for {{ target_host }}
+  hosts: {{ target_host }}
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: 1. Disallow Telnet on all VTY lines
+      cisco.ios.ios_config:
+        lines:
+          - transport input ssh
+          - exec-timeout 10 0
+        parents: line vty 0 15
+
+    - name: 2. Enforce SSHv2 and strong crypto
+      cisco.ios.ios_config:
+        lines:
+          - ip ssh version 2
+          - ip ssh time-out 60
+          - ip ssh authentication-retries 3
+
+    - name: 3. Disable Plaintext HTTP and enforce HTTPS
+      cisco.ios.ios_config:
+        lines:
+          - no ip http server
+          - ip http secure-server
+
+    - name: 4. Eliminate Insecure SNMP Community Strings
+      cisco.ios.ios_config:
+        lines:
+          - no snmp-server community public
+          - no snmp-server community private
+
+    - name: 5. Configure Central SIEM Syslog Destination
+      cisco.ios.ios_config:
+        lines:
+          - logging trap informational
+          - logging host {{ syslog_server | default('10.200.0.50') }}
+          - service timestamps log datetime msec localtime show-timezone

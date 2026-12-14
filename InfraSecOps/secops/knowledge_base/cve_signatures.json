@@ -1,0 +1,134 @@
+[
+  {
+    "cve_id": "CVE-2023-20198",
+    "vendor": "cisco_ios",
+    "title": "Cisco IOS XE Web UI Privilege Escalation Vulnerability",
+    "cvss_score": 10.0,
+    "severity": "CRITICAL",
+    "affected_versions": ["16.x", "17.1", "17.2", "17.3", "17.6", "17.9"],
+    "trigger_condition": "administrative_access.http_server_enabled == True",
+    "summary": "Allows unauthenticated remote attacker to create an account with privilege level 15 on Cisco IOS XE devices.",
+    "remediation": "Disable 'ip http server' and 'ip http secure-server' immediately on all internet-facing devices."
+  },
+  {
+    "cve_id": "CVE-2018-0171",
+    "vendor": "cisco_ios",
+    "title": "Cisco IOS Smart Install Remote Code Execution Vulnerability",
+    "cvss_score": 9.8,
+    "severity": "CRITICAL",
+    "affected_versions": ["12.x", "15.0", "15.1", "15.2"],
+    "trigger_condition": "administrative_access.telnet_enabled == True or administrative_access.http_server_enabled == True",
+    "summary": "Vulnerability in Cisco Smart Install feature allowing unauthenticated remote code execution or full device reboot.",
+    "remediation": "Execute 'no vstack' in global configuration mode to disable the Smart Install client."
+  },
+  {
+    "cve_id": "CVE-2020-3452",
+    "vendor": "cisco_ios",
+    "title": "Cisco Adaptive Security Appliance and Firepower Path Traversal",
+    "cvss_score": 7.5,
+    "severity": "HIGH",
+    "affected_versions": ["9.8", "9.9", "9.10", "9.12"],
+    "trigger_condition": "administrative_access.http_server_enabled == True",
+    "summary": "Allows unauthenticated remote attacker to conduct directory traversal and read sensitive configuration files.",
+    "remediation": "Upgrade Cisco ASA/FTD software to fixed maintenance release and restrict HTTP management interface to trusted NOC IP ranges."
+  },
+  {
+    "cve_id": "CVE-2024-3400",
+    "vendor": "paloalto_panos",
+    "title": "Palo Alto PAN-OS Command Injection in GlobalProtect Gateway",
+    "cvss_score": 10.0,
+    "severity": "CRITICAL",
+    "affected_versions": ["10.2", "11.0", "11.1"],
+    "trigger_condition": "administrative_access.telnet_enabled == True or administrative_access.http_server_enabled == True",
+    "summary": "Command injection vulnerability in PAN-OS allows an unauthenticated attacker to execute arbitrary code with root privileges.",
+    "remediation": "Apply hotfix, disable device telemetry until patched, restrict GlobalProtect portal ingress."
+  },
+  {
+    "cve_id": "CVE-2020-2021",
+    "vendor": "paloalto_panos",
+    "title": "Palo Alto PAN-OS SAML 2.0 Authentication Bypass",
+    "cvss_score": 10.0,
+    "severity": "CRITICAL",
+    "affected_versions": ["8.1", "9.0", "9.1"],
+    "trigger_condition": "administrative_access.telnet_enabled == True or administrative_access.http_server_enabled == True",
+    "summary": "Improper verification of SAML signatures allows unauthenticated attackers to log in as administrator.",
+    "remediation": "Upgrade PAN-OS and validate SAML Identity Provider signing certificates."
+  },
+  {
+    "cve_id": "CVE-2024-21762",
+    "vendor": "fortinet_fortios",
+    "title": "Fortinet FortiOS SSL-VPN Remote Out-of-Bounds Write Vulnerability",
+    "cvss_score": 9.8,
+    "severity": "CRITICAL",
+    "affected_versions": ["6.0", "6.2", "6.4", "7.0", "7.2", "7.4"],
+    "trigger_condition": "administrative_access.http_server_enabled == True",
+    "summary": "A critical out-of-bounds write vulnerability in FortiOS SSL-VPN allows remote unauthenticated attackers to execute arbitrary code via specially crafted HTTP requests.",
+    "remediation": "Upgrade to FortiOS 7.4.3 or higher, or disable SSL-VPN web portal globally."
+  },
+  {
+    "cve_id": "CVE-2023-27997",
+    "vendor": "fortinet_fortios",
+    "title": "Fortinet FortiOS SSL-VPN Pre-Authentication Heap Overflow",
+    "cvss_score": 9.8,
+    "severity": "CRITICAL",
+    "affected_versions": ["6.0", "6.2", "6.4", "7.0", "7.2"],
+    "trigger_condition": "administrative_access.http_server_enabled == True",
+    "summary": "A heap-based buffer overflow in FortiOS SSL-VPN allows remote execution of arbitrary code via crafted requests.",
+    "remediation": "Upgrade FortiOS firmware and disable HTTP administrative and SSL-VPN web portal exposure."
+  },
+  {
+    "cve_id": "CVE-2022-40684",
+    "vendor": "fortinet_fortios",
+    "title": "Fortinet FortiOS & FortiProxy Authentication Bypass on Administrative Interface",
+    "cvss_score": 9.6,
+    "severity": "CRITICAL",
+    "affected_versions": ["7.0.0", "7.0.6", "7.2.0", "7.2.2"],
+    "trigger_condition": "administrative_access.http_server_enabled == True",
+    "summary": "Authentication bypass using an alternate path or channel in FortiOS HTTP/HTTPS administrative interface allows unauthenticated remote operations.",
+    "remediation": "Upgrade to FortiOS 7.0.7 / 7.2.2 or restrict admin-sport access using 'set trusted-host' on administrator accounts."
+  },
+  {
+    "cve_id": "CVE-2023-36845",
+    "vendor": "juniper_junos",
+    "title": "Juniper Junos OS J-Web Remote Code Execution PHP External Variable Modification",
+    "cvss_score": 9.8,
+    "severity": "CRITICAL",
+    "affected_versions": ["20.4", "21.2", "21.4", "22.1", "22.2", "22.4"],
+    "trigger_condition": "administrative_access.http_server_enabled == True",
+    "summary": "Allows an unauthenticated network-based attacker to remotely execute arbitrary code on Junos OS J-Web.",
+    "remediation": "Execute 'delete system services web-management http' and 'delete system services web-management https'."
+  },
+  {
+    "cve_id": "CVE-2022-22241",
+    "vendor": "juniper_junos",
+    "title": "Juniper Junos OS J-Web Multiple Vulnerabilities",
+    "cvss_score": 8.1,
+    "severity": "HIGH",
+    "affected_versions": ["20.2", "20.4", "21.1", "21.2"],
+    "trigger_condition": "administrative_access.http_server_enabled == True",
+    "summary": "Cross-site scripting and unauthorized file manipulation in Junos OS J-Web user interface.",
+    "remediation": "Disable J-Web web management or restrict it to dedicated out-of-band management VRF."
+  },
+  {
+    "cve_id": "CVE-2020-15364",
+    "vendor": "arista_eos",
+    "title": "Arista EOS eAPI Buffer Overflow & Privilege Escalation",
+    "cvss_score": 8.8,
+    "severity": "HIGH",
+    "affected_versions": ["4.20", "4.21", "4.22"],
+    "trigger_condition": "administrative_access.http_server_enabled == True",
+    "summary": "Improper input validation in eAPI allows remote authenticated users to trigger heap overflow or elevate privileges to root.",
+    "remediation": "Upgrade Arista EOS or enforce HTTPS with strict SSL client certificate authentication for management eAPI."
+  },
+  {
+    "cve_id": "CVE-2002-0012",
+    "vendor": "all",
+    "title": "SNMPv1/v2c Community String Information Disclosure and Configuration Tampering",
+    "cvss_score": 7.5,
+    "severity": "HIGH",
+    "affected_versions": ["All"],
+    "trigger_condition": "len(administrative_access.snmp_community_strings) > 0",
+    "summary": "Cleartext community strings transmit credentials in the clear and can be intercepted by passive eavesdroppers.",
+    "remediation": "Deprecate SNMPv1/v2c. Transition all telemetry to SNMPv3 with authPriv or gNMI/NETCONF with TLS."
+  }
+]

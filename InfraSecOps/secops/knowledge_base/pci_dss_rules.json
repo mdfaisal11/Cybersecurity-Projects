@@ -1,0 +1,20 @@
+[
+  {
+    "requirement": "Requirement 1.2.1",
+    "title": "Restrict inbound and outbound traffic to only that which is necessary",
+    "evaluation": "Flag any firewall policy with permit any-any or unlogged permit traffic.",
+    "trigger_condition": "firewall_rulesets.any_to_any_count > 0"
+  },
+  {
+    "requirement": "Requirement 2.2.3",
+    "title": "Do not use insecure services, protocols, or daemons",
+    "evaluation": "Flag any device enabling Telnet, HTTP, unencrypted SNMPv1/v2c, TFTP, or FTP.",
+    "trigger_condition": "administrative_access.telnet_enabled == True or administrative_access.http_server_enabled == True"
+  },
+  {
+    "requirement": "Requirement 10.2.1",
+    "title": "Audit logs are generated and transmitted to centralized storage",
+    "evaluation": "Flag devices lacking remote syslog destination.",
+    "trigger_condition": "len(system_logging.syslog_servers) == 0"
+  }
+]

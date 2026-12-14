@@ -1,0 +1,22 @@
+---
+# Fortinet FortiOS Hardening Baseline Playbook Template
+- name: FortiOS Hardening Baseline for {{ target_host }}
+  hosts: {{ target_host }}
+  gather_facts: false
+  connection: httpapi
+
+  tasks:
+    - name: 1. Restrict Interface Admin Access
+      fortinet.fortios.fortios_config:
+        lines:
+          - config system interface
+          - edit {{ mgmt_interface | default('port1') }}
+          - set allowaccess https ssh
+          - end
+
+    - name: 2. Remove Default SNMP Communities
+      fortinet.fortios.fortios_config:
+        lines:
+          - config system snmp community
+          - delete 1
+          - end

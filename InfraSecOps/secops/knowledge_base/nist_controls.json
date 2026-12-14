@@ -1,0 +1,38 @@
+[
+  {
+    "control_id": "AC-17",
+    "title": "Remote Access - Secure Cryptographic Enclaves",
+    "description": "Authorize, monitor, and control all remote access methods. Enforce encryption using FIPS-validated cryptography for all administrative sessions.",
+    "network_enforcement": "Prohibit Telnet (TCP 23) and unencrypted HTTP (TCP 80). Enforce SSHv2 and HTTPS TLS 1.2/1.3 with strong ciphers."
+  },
+  {
+    "control_id": "CM-6",
+    "title": "Configuration Settings",
+    "description": "Establish and document mandatory configuration settings for IT products employed within the information system.",
+    "network_enforcement": "Enforce CIS Level 1 and Level 2 benchmarks across all routers, switches, and firewalls."
+  },
+  {
+    "control_id": "CM-7",
+    "title": "Least Functionality",
+    "description": "Configure systems to provide only essential capabilities and prohibit or restrict the use of non-secure protocols and services.",
+    "network_enforcement": "Disable unused interfaces, disable TFTP, disable CDP/LLDP on untrusted boundaries, turn off auxiliary ports."
+  },
+  {
+    "control_id": "IA-5",
+    "title": "Authenticator Management",
+    "description": "Manage information system authenticators including passwords, tokens, certificates, and biometrics.",
+    "network_enforcement": "Eliminate default passwords (cisco, admin, public). Disallow reversible Type 7 or Type 5 MD5 passwords."
+  },
+  {
+    "control_id": "SC-8",
+    "title": "Transmission Confidentiality and Integrity",
+    "description": "Protect the confidentiality and integrity of transmitted information across internal and external boundaries.",
+    "network_enforcement": "Implement IPSec with AES-256-GCM and SHA-384, enforce MACsec on inter-switch trunks."
+  },
+  {
+    "control_id": "SI-4",
+    "title": "Information System Monitoring",
+    "description": "Monitor the information system to detect attacks and indicators of potential compromise.",
+    "network_enforcement": "Stream all system logs and audit records to centralized SIEM/Syslog with secure NTP synchronization."
+  }
+]

@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfraSecOps | Enterprise Infrastructure Security & Orchestration Platform</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-glow-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <div class="brand-title">
+            <span>InfraSecOps</span>
+            <span class="brand-badge"><span class="pulse-indicator"></span> ENTERPRISE CORE</span>
+          </div>
+        </div>
+        <div class="sidebar-system-summary">
+          <div class="sys-summary-row">
+            <span><span class="status-dot"></span> System Online</span>
+            <span class="badge badge-success" style="padding: 1px 6px; font-size: 10px;">Ready</span>
+          </div>
+          <div class="sys-summary-sub">SSH Engine &bull; CIS/NIST Benchmark Auditor</div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR NAV ITEMS: STREAMLINED CORE CYBERSECURITY SUITE -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Operations</div>
+        <button class="nav-item active" data-tab="live-tab">
+          <span class="nav-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          </span>
+          <span class="nav-label">Remote Device Access</span>
+          <span class="nav-tag tag-live">SSH Console</span>
+        </button>
+        <button class="nav-item" data-tab="audit-tab">
+          <span class="nav-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <span class="nav-label">Device Security Audit</span>
+          <span class="nav-tag tag-score">Hardening</span>
+        </button>
+        <button class="nav-item" data-tab="converter-tab">
+          <span class="nav-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
+          </span>
+          <span class="nav-label">Cross-Vendor Converter</span>
+          <span class="nav-tag tag-score">Multi-Vendor</span>
+        </button>
+
+        <div class="nav-section-title">Defense &amp; Assessment</div>
+        <button class="nav-item" data-tab="scanner-tab">
+          <span class="nav-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          </span>
+          <span class="nav-label">Perimeter Attack Probe</span>
+          <span class="nav-tag">Sockets</span>
+        </button>
+        <button class="nav-item" data-tab="compliance-tab">
+          <span class="nav-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </span>
+          <span class="nav-label">Executive Audit &amp; PDF</span>
+          <span class="nav-tag tag-score">CISO PDF</span>
+        </button>
+        <button class="nav-item" data-tab="logs-tab">
+          <span class="nav-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </span>
+          <span class="nav-label">Central Logs &amp; SIEM</span>
+          <span class="nav-tag tag-live">SIEM</span>
+        </button>
+
+        <!-- Hidden container preserving legacy tabs for DOM integrity without cluttering beginner UI -->
+        <div id="advanced-nav-cluster" style="display: none;">
+          <span id="active-breadcrumb-section">Operations &amp; Access</span>
+          <span id="active-breadcrumb-title">Remote Device Access</span>
+          <span id="sidebar-device-count">5</span>
+          <span id="gate-inject-icon"></span>
+          <span id="gate-inject-desc"></span>
+          <span id="diff-content"></span>
+          <button data-tab="fleet-tab"></button>
+          <button data-tab="drift-tab"></button>
+          <button data-tab="correlate-tab"></button>
+          <button data-tab="ansible-tab"></button>
+          <button data-tab="templates-tab"></button>
+          <button data-tab="scheduler-tab"></button>
+          <button data-tab="linter-tab"></button>
+          <button data-tab="vault-tab"></button>
+          <button data-tab="kb-tab"></button>
+        </div>
+      </nav>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="sidebar-footer">
+        <div class="operator-profile">
+          <div class="operator-avatar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <div class="operator-info">
+            <div class="operator-name">Cybersecurity Operator</div>
+            <div class="operator-role">Device Security Lead</div>
+          </div>
+        </div>
+        <div class="quick-system-pills" style="display: flex; gap: 6px; margin-top: 6px;">
+          <span class="micro-pill">SSH-2.0</span>
+          <span class="micro-pill">Zero-Trust</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN VIEWPORT -->
+    <div class="main-viewport">
+      <!-- Top Enterprise Navigation / Quick Action Bar (Breadcrumbs removed for clean spacious layout) -->
+      <header class="top-nav-bar">
+        <!-- Live Connected Device Status Badge on the left -->
+        <div id="top-device-badge" class="top-device-badge" onclick="navigateToLiveTab()" title="Click to view connected device telemetry">
+          <span class="status-dot" id="top-device-dot"></span>
+          <span id="top-device-label">No Remote Device Connected</span>
+        </div>
+
+        <div class="top-nav-actions">
+
+          <!-- Quick stats summary pills -->
+          <div class="top-stats-cluster">
+            <div class="top-stat-pill">
+              <span class="top-stat-label">Device Posture</span>
+              <span class="top-stat-val" id="top-bar-compliance" style="color: var(--accent-green);">--%</span>
+            </div>
+            <div class="top-stat-pill" style="display: none;">
+              <span class="top-stat-label">Fleet Assets</span>
+              <span class="top-stat-val" id="top-bar-devices" style="color: var(--accent-cyan);">1</span>
+            </div>
+            <div class="top-stat-pill">
+              <span class="top-stat-label">Active Gaps</span>
+              <span class="top-stat-val" id="top-bar-criticals" style="color: var(--accent-red);">0</span>
+            </div>
+          </div>
+
+          <!-- Quick actions -->
+          <div class="top-buttons-cluster">
+            <button class="btn btn-secondary btn-sm" onclick="clearWorkspaceSession()" style="display:inline-flex; align-items:center; gap:5px; color: var(--accent-red); border-color: rgba(239,68,68,0.35);" title="Wipe all previous cached devices, logs, and start completely fresh">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Clear Previous Data</span>
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="openDeviceWebGuiModal()" style="display:inline-flex; align-items:center; gap:6px; font-weight:600;" title="Access connected appliance Web Admin GUI">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              <span>Device Web GUI ↗</span>
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="navigateToLiveTab()">Remote SSH Console</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content Area -->
+      <main class="main-content">
+
+      <!-- TAB: LOCAL CONFIG AUDIT -->
+      <section id="audit-tab" class="tab-panel">
+        <div class="grid-2col">
+          <!-- Left Column: Input Panel -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Device Configuration Ingestion</h3>
+              <div class="sample-pills">
+                <span class="pill-label">Load Samples:</span>
+                <button class="sample-btn" onclick="loadSample('fortinet')">Fortinet</button>
+                <button class="sample-btn" onclick="loadSample('paloalto')">Palo Alto</button>
+                <button class="sample-btn" onclick="loadSample('cisco')">Cisco IOS</button>
+                <button class="sample-btn" onclick="loadSample('juniper')">Juniper</button>
+                <button class="sample-btn" onclick="loadSample('checkpoint')">Check Point</button>
+                <button class="sample-btn" onclick="loadSample('arista')">Arista EOS</button>
+                <button class="sample-btn" onclick="loadSample('aruba')">HPE Aruba</button>
+                <button class="sample-btn" onclick="loadSample('mikrotik')">MikroTik</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Vendor OS Engine</label>
+                <select id="vendor-select">
+                  <optgroup label="Firewalls &amp; Next-Gen Security">
+                    <option value="fortinet_fortios" selected>Fortinet FortiOS (FortiGate)</option>
+                    <option value="paloalto_panos">Palo Alto Networks PAN-OS</option>
+                    <option value="checkpoint_gaia">Check Point Quantum (Gaia OS)</option>
+                    <option value="cisco_asa">Cisco ASA / Secure Firewall (FTD)</option>
+                    <option value="sonicwall_sonicos">SonicWall SonicOS</option>
+                    <option value="sophos_sfos">Sophos XGS (SFOS)</option>
+                    <option value="watchguard_fireware">WatchGuard Fireware</option>
+                    <option value="pfsense">Netgate pfSense</option>
+                    <option value="opnsense">OPNsense Firewall</option>
+                    <option value="barracuda_fw">Barracuda CloudGen Firewall</option>
+                    <option value="forcepoint_ngfw">Forcepoint NGFW</option>
+                  </optgroup>
+                  <optgroup label="Routers &amp; Edge Systems">
+                    <option value="cisco_ios">Cisco IOS / IOS-XE (ISR / ASR / Catalyst)</option>
+                    <option value="cisco_xr">Cisco IOS-XR (Service Provider)</option>
+                    <option value="juniper_junos">Juniper Networks Junos (MX / PTX / SRX)</option>
+                    <option value="huawei_vrp">Huawei NetEngine (VRP)</option>
+                    <option value="mikrotik_routeros">MikroTik RouterOS (Cloud Core Router CCR)</option>
+                    <option value="nokia_sros">Nokia 7750 Service Router (SR OS)</option>
+                    <option value="ubiquiti_edgeos">Ubiquiti EdgeMAX (EdgeOS)</option>
+                    <option value="vyos">VyOS Universal Router</option>
+                  </optgroup>
+                  <optgroup label="Enterprise &amp; Data Center Switches">
+                    <option value="arista_eos">Arista Networks EOS (Spine / Leaf)</option>
+                    <option value="cisco_nxos">Cisco Nexus (NX-OS Data Center)</option>
+                    <option value="hpe_aruba">HPE Aruba Networking (AOS-CX / ProCurve)</option>
+                    <option value="dell_os10">Dell EMC PowerSwitch (SmartFabric OS10)</option>
+                    <option value="extreme_exos">Extreme Networks (ExtremeXOS / VOSS)</option>
+                    <option value="brocade_fastiron">Ruckus / Brocade ICX (FastIron)</option>
+                    <option value="allied_telesis">Allied Telesis (AlliedWare Plus)</option>
+                    <option value="f5_bigip">F5 Networks BIG-IP (TMOS)</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Target Hostname / Scope</label>
+                <input type="text" id="target-host" placeholder="e.g. CORE-ROUTER-EDGE01 or 192.168.1.1" value="">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Raw Running-Config / CLI Dump</label>
+              <textarea id="raw-config-input" rows="18" placeholder="Paste 'show running-config' or configuration dump here..."></textarea>
+            </div>
+
+            <div class="card-footer">
+              <button class="btn btn-primary" id="btn-audit" onclick="runAudit()">
+                <span>Execute Automated Audit & Playbook Synthesis</span>
+              </button>
+              <button class="btn btn-secondary" onclick="clearConfig()">Clear</button>
+            </div>
+          </div>
+
+          <!-- Right Column: Security Pipeline Status -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Security Safeguards & Defense Sanity Gate</h3>
+              <span id="defense-badge" class="badge badge-neutral">Standby</span>
+            </div>
+
+            <div class="security-gates-list">
+              <div class="gate-item">
+                <div class="gate-icon" id="gate-linter-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </div>
+                <div>
+                  <div class="gate-title">Deterministic AST Playbook Linter</div>
+                  <div class="gate-desc" id="gate-linter-desc">Whitelists official modules (cisco.ios, junipernetworks.junos, etc.)</div>
+                </div>
+              </div>
+              <div class="gate-item">
+                <div class="gate-icon" id="gate-blast-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                </div>
+                <div>
+                  <div class="gate-title">Network Blast Radius Calculator</div>
+                  <div class="gate-desc" id="gate-blast-desc">Evaluates management lockout, STP isolation & routing convergence risks.</div>
+                </div>
+              </div>
+              <div class="gate-item">
+                <div class="gate-icon" id="gate-sign-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                </div>
+                <div>
+                  <div class="gate-title">Human-in-the-Loop Cryptographic Sign-Off</div>
+                  <div class="gate-desc" id="gate-sign-desc">SHA-256 digital seal required before execution.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Approval Box -->
+            <div id="approval-box" class="approval-card" style="display: none;">
+              <h4>Operator Maintenance Authorization</h4>
+              <p class="text-muted mb-12">Confirm identity to digitally sign this remediation plan.</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Operator Name</label>
+                  <input type="text" id="operator-name" placeholder="SecOps Lead Engineer" value="">
+                </div>
+                <div class="form-group">
+                  <label>Role</label>
+                  <input type="text" id="operator-role" placeholder="Senior Infrastructure Security" value="">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Change Ticket / Authorization Reference</label>
+                <input type="text" id="operator-notes" placeholder="CHG-2026-SECURITY-HARDENING-APPROVED" value="">
+              </div>
+              <div class="button-group">
+                <button class="btn btn-success" onclick="approvePlan()">Authorize & Sign Plan</button>
+                <button class="btn btn-danger" onclick="rejectPlan()">Reject Plan</button>
+              </div>
+              <div id="approval-status-text" class="mt-12 text-muted"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 100% Industry Compliance Achieved Celebration Banner -->
+        <div id="audit-100-percent-banner" class="compliance-success-banner mt-20" style="display: none;">
+          <div class="csb-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <div class="csb-content">
+            <div class="csb-title">ALL 4 INDUSTRY COMPLIANCE STANDARDS SATISFIED (GRADE A &bull; 100.0%)</div>
+            <div class="csb-desc">Zero policy deviations or security vulnerabilities detected. Target configuration meets 100% of controls across CIS Benchmarks, NIST SP 800-53 Rev 5, PCI-DSS v4.0, and DISA STIG.</div>
+          </div>
+          <div class="csb-badge">
+            <span class="badge badge-success" style="font-size: 13px; padding: 6px 14px;">GRADE A &bull; 100%</span>
+          </div>
+        </div>
+
+        <!-- Multi-Standard Compliance Benchmark Comparison Matrix -->
+        <div class="card mt-20" id="audit-compliance-matrix-card" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h3>Multi-Standard Industry Compliance Benchmark Matrix</h3>
+              <p class="text-muted" style="margin-top: 3px;">Simultaneous zero-hallucination compliance verification against 4 authoritative enterprise frameworks.</p>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span id="audit-comp-overall-pct" style="font-size: 18px; font-weight: 800; color: var(--accent-cyan);">70.0%</span>
+              <span id="audit-comp-grade-badge" class="badge badge-warn">Grade C</span>
+            </div>
+          </div>
+
+          <div class="audit-standards-grid">
+            <!-- Standard 1: CIS Benchmarks -->
+            <div class="audit-std-card">
+              <div class="asc-top">
+                <div class="asc-title-wrap">
+                  <span class="asc-tag">CIS</span>
+                  <span class="asc-name">CIS Benchmarks</span>
+                </div>
+                <span id="audit-cis-status" class="badge badge-warn">DEFICIENT</span>
+              </div>
+              <div class="asc-score-row">
+                <span id="audit-cis-score" class="asc-score-pct">90.0%</span>
+                <span class="asc-meta">Center for Internet Security</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div id="audit-cis-bar" class="progress-bar-fill" style="width: 90%;"></div>
+              </div>
+              <div class="asc-desc">Hardening baselines for network interfaces, secure protocols, authentication, and logging integrity.</div>
+            </div>
+
+            <!-- Standard 2: NIST SP 800-53 -->
+            <div class="audit-std-card">
+              <div class="asc-top">
+                <div class="asc-title-wrap">
+                  <span class="asc-tag">NIST</span>
+                  <span class="asc-name">NIST SP 800-53 Rev 5</span>
+                </div>
+                <span id="audit-nist-status" class="badge badge-warn">DEFICIENT</span>
+              </div>
+              <div class="asc-score-row">
+                <span id="audit-nist-score" class="asc-score-pct">90.0%</span>
+                <span class="asc-meta">Federal Information Systems</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div id="audit-nist-bar" class="progress-bar-fill" style="width: 90%;"></div>
+              </div>
+              <div class="asc-desc">Security &amp; privacy controls: AC-17 (Remote Access), CM-7 (Least Functionality), SC-8 (Transmission Integrity).</div>
+            </div>
+
+            <!-- Standard 3: PCI-DSS v4.0 -->
+            <div class="audit-std-card">
+              <div class="asc-top">
+                <div class="asc-title-wrap">
+                  <span class="asc-tag">PCI</span>
+                  <span class="asc-name">PCI-DSS v4.0</span>
+                </div>
+                <span id="audit-pci-status" class="badge badge-warn">DEFICIENT</span>
+              </div>
+              <div class="asc-score-row">
+                <span id="audit-pci-score" class="asc-score-pct">90.0%</span>
+                <span class="asc-meta">Payment Card Security</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div id="audit-pci-bar" class="progress-bar-fill" style="width: 90%;"></div>
+              </div>
+              <div class="asc-desc">Payment infrastructure protection: Req 2.2 (System Component Hardening), Req 2.3 (Encrypted Administration).</div>
+            </div>
+
+            <!-- Standard 4: DISA STIG -->
+            <div class="audit-std-card">
+              <div class="asc-top">
+                <div class="asc-title-wrap">
+                  <span class="asc-tag">STIG</span>
+                  <span class="asc-name">DISA STIG (DoD)</span>
+                </div>
+                <span id="audit-stig-status" class="badge badge-danger">DEFICIENT</span>
+              </div>
+              <div class="asc-score-row">
+                <span id="audit-stig-score" class="asc-score-pct">70.0%</span>
+                <span class="asc-meta">DoD Security Technical Guide</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div id="audit-stig-bar" class="progress-bar-fill bar-danger" style="width: 70%;"></div>
+              </div>
+              <div class="asc-desc">Department of Defense mandate: CAT I (Critical direct compromise) and CAT II system configurations.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Missing Directives & Industry Compliance Gap Analysis -->
+        <div class="card mt-20" id="audit-gaps-card" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h3>Industry Compliance Gap Analysis &amp; Missing Requirements</h3>
+              <p class="text-muted" style="margin-top: 3px;">Deficiency breakdown detailing missing hardening directives, policy controls, and insecure code evidence.</p>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span id="audit-gaps-badge" class="badge badge-danger">3 Gaps Detected</span>
+            </div>
+          </div>
+
+          <!-- Interactive Standard Filter Buttons -->
+          <div class="audit-gap-filters">
+            <button class="filter-btn active" onclick="filterAuditGaps('all', this)">All Standards</button>
+            <button class="filter-btn" onclick="filterAuditGaps('cis', this)">CIS Benchmarks</button>
+            <button class="filter-btn" onclick="filterAuditGaps('nist', this)">NIST SP 800-53</button>
+            <button class="filter-btn" onclick="filterAuditGaps('pci', this)">PCI-DSS v4.0</button>
+            <button class="filter-btn" onclick="filterAuditGaps('stig', this)">DISA STIG</button>
+          </div>
+
+          <div id="audit-gaps-container" class="audit-gaps-list"></div>
+        </div>
+
+        <!-- Synthesized Native CLI Remediation & 1-Click Push Control Card -->
+        <div class="card mt-20" id="audit-remediation-card" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h3>Synthesized Native Hardening Code &amp; Push Orchestration</h3>
+              <p class="text-muted" style="margin-top: 3px;">Ready-to-execute native CLI configuration code tailored to satisfy all missing requirements across all 4 standards.</p>
+            </div>
+            <span id="audit-vendor-badge" class="badge badge-neutral">FORTINET FORTIOS</span>
+          </div>
+
+          <div class="audit-remediation-toolbar">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-secondary" id="btn-copy-audit-code" onclick="copyAuditRemediationCode()">
+                <span>Copy Remediation Code</span>
+              </button>
+              <button class="btn btn-success" id="btn-apply-audit-code" onclick="applyRemediationToEditorAndReAudit()">
+                <span>Apply Remediation to Config &amp; Re-Audit (Simulate 100% Compliance)</span>
+              </button>
+            </div>
+          </div>
+
+          <pre class="code-viewer mt-12" id="audit-remediation-code-pre" style="max-height: 260px; overflow-y: auto;"></pre>
+
+          <!-- Integrated SSH Push & Verification Drawer -->
+          <div class="audit-push-drawer mt-16">
+            <h4 style="color: var(--accent-cyan); margin-bottom: 6px;">Push Remediation Directly to Live Target Device (SSH)</h4>
+            <p class="text-muted" style="font-size: 12px; margin-bottom: 12px;">Dispatches native configuration commands directly over SSH session, commits changes, and writes to non-volatile memory (NVRAM / startup-config).</p>
+            
+            <div class="grid-4col">
+              <div class="form-group">
+                <label>Target Host IP / FQDN</label>
+                <input type="text" id="audit-push-host" placeholder="e.g. 192.168.1.1" value="">
+              </div>
+              <div class="form-group">
+                <label>SSH Port</label>
+                <input type="number" id="audit-push-port" value="22">
+              </div>
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="audit-push-user" placeholder="admin" value="">
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="audit-push-pass" placeholder="Password" value="">
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+              <button class="btn btn-primary" id="btn-push-audit-device" onclick="pushAuditRemediationToDevice()">
+                <span>Push Configuration to Device (SSH)</span>
+              </button>
+              <button class="btn btn-secondary" id="btn-verify-audit-device" onclick="verifyAndReAuditAuditTab()">
+                <span>Verify &amp; Re-Audit Device</span>
+              </button>
+            </div>
+
+            <div id="audit-push-status" class="mt-8 text-muted" style="font-size: 12px;"></div>
+            <pre class="terminal-viewer mt-12" id="audit-push-console" style="display: none; max-height: 200px; overflow-y: auto;"></pre>
+          </div>
+        </div>
+
+        <!-- Findings & Audit Results -->
+        <div class="card mt-20" id="results-card" style="display: none;">
+          <div class="card-header">
+            <h3>Vulnerability Audit Findings & Policy Deviations</h3>
+            <div class="metrics-summary">
+              <span class="metric-pill pill-critical"><span id="count-critical">0</span> Critical</span>
+              <span class="metric-pill pill-high"><span id="count-high">0</span> High</span>
+              <span class="metric-pill pill-med"><span id="count-med">0</span> Medium</span>
+              <span class="metric-pill pill-low"><span id="count-low">0</span> Low</span>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="findings-table">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Control / ID</th>
+                  <th>Finding Title & Benchmark Reference</th>
+                  <th>Evidence Detected</th>
+                  <th>Remediation Strategy</th>
+                </tr>
+              </thead>
+              <tbody id="findings-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tripartite Playbooks & CLI Remediation Hub -->
+        <div class="mt-20" id="playbook-section" style="display: none;">
+          <div class="card">
+            <div class="card-header">
+              <div class="pb-tab-buttons">
+                <button class="pb-tab active" id="pb-tab-cli" onclick="switchPbTab('cli')">1. Vendor CLI Script</button>
+                <button class="pb-tab" id="pb-tab-ansible" onclick="switchPbTab('remediation')">2. Ansible Playbook</button>
+                <button class="pb-tab" id="pb-tab-audit" onclick="switchPbTab('audit')">3. Audit Verification</button>
+                <button class="pb-tab" id="pb-tab-rollback" onclick="switchPbTab('rollback')">4. Rollback Safeguard</button>
+              </div>
+              <div class="export-actions" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                <button class="btn-xs" onclick="copyCurrentRemediationCode()" title="Copy active commands to clipboard">Copy Script</button>
+                <button class="btn-xs" style="background: var(--accent-cyan); color: #020617; font-weight: 700;" onclick="sendRemediationToLivePush()" title="Load into Live Remote Configuration Push">Deploy via Push &rarr;</button>
+                <button class="btn-xs" style="background: rgba(99, 102, 241, 0.2); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.4); font-weight: 600;" onclick="loadCurrentAuditToConverter()" title="Translate this configuration to Cisco, Juniper, Huawei, etc.">Convert Vendor CLI &rarr;</button>
+                <button class="btn-xs" onclick="downloadPlaybook(activePbTab)">Download</button>
+                <button class="btn-xs" style="color: var(--text-muted); font-size: 13px; padding: 2px 7px;" onclick="document.getElementById('playbook-section').style.display='none'" title="Dismiss / Hide Section">&times;</button>
+              </div>
+            </div>
+            <pre class="code-viewer" id="playbook-code-viewer"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: CROSS-VENDOR CONFIGURATION CONVERTER -->
+      <section id="converter-tab" class="tab-panel">
+        <div class="card mb-20">
+          <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2 style="margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-indigo);"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
+                Multi-Vendor Configuration Converter &amp; Dialect Translator
+              </h2>
+              <div class="card-sub" style="margin-top: 4px;">
+                Universal AST cross-translation between <strong>Cisco IOS, Juniper Junos, Huawei VRP, Fortinet FortiOS, Palo Alto PAN-OS, Sophos SFOS, Check Point Gaia, Arista EOS, MikroTik RouterOS</strong>, and <strong>HPE Aruba</strong>.
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <button class="btn-xs" style="background: rgba(34, 197, 94, 0.15); color: var(--accent-green); border: 1px solid rgba(34, 197, 94, 0.4); font-weight: 600;" onclick="loadConnectedDeviceToConverter()">
+                &larr; Load Connected Device Config
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Sample Bar -->
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 10px 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--border-color); display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 700; margin-right: 4px;">Load Sample Dialect:</span>
+            <button class="btn-xs" onclick="loadConverterSample('cisco_ios')">Cisco IOS</button>
+            <button class="btn-xs" onclick="loadConverterSample('fortinet_fortios')">Fortinet FortiOS</button>
+            <button class="btn-xs" onclick="loadConverterSample('juniper_junos')">Juniper Junos</button>
+            <button class="btn-xs" onclick="loadConverterSample('huawei_vrp')">Huawei VRP</button>
+            <button class="btn-xs" onclick="loadConverterSample('paloalto_panos')">Palo Alto</button>
+            <button class="btn-xs" onclick="loadConverterSample('sophos_sfos')">Sophos XG</button>
+            <button class="btn-xs" onclick="loadConverterSample('checkpoint_gaia')">Check Point</button>
+            <button class="btn-xs" onclick="loadConverterSample('arista_eos')">Arista EOS</button>
+            <button class="btn-xs" onclick="loadConverterSample('mikrotik_routeros')">MikroTik</button>
+            <button class="btn-xs" onclick="loadConverterSample('hpe_aruba')">HPE Aruba</button>
+          </div>
+
+          <!-- Translation Controls -->
+          <div style="background: var(--bg-card-sub); padding: 14px 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--border-color); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+              <div>
+                <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); display: block; margin-bottom: 4px; font-weight: 600;">Source Dialect</label>
+                <select id="converter-source-vendor" class="input-dark" style="min-width: 170px; padding: 6px 10px; font-size: 12px;" onchange="onConverterSourceVendorChange()">
+                  <option value="auto">Auto-Detect Dialect</option>
+                  <option value="cisco_ios">Cisco IOS / XE</option>
+                  <option value="fortinet_fortios">Fortinet FortiOS</option>
+                  <option value="juniper_junos">Juniper Junos</option>
+                  <option value="huawei_vrp">Huawei VRP</option>
+                  <option value="paloalto_panos">Palo Alto PAN-OS</option>
+                  <option value="sophos_sfos">Sophos SFOS / XG</option>
+                  <option value="checkpoint_gaia">Check Point Gaia</option>
+                  <option value="arista_eos">Arista EOS</option>
+                  <option value="mikrotik_routeros">MikroTik RouterOS</option>
+                  <option value="hpe_aruba">HPE Aruba AOS-CX</option>
+                </select>
+              </div>
+
+              <div style="font-size: 20px; color: var(--text-muted); align-self: flex-end; padding-bottom: 4px;">&rarr;</div>
+
+              <div>
+                <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); display: block; margin-bottom: 4px; font-weight: 600;">Target Dialect (Convert To)</label>
+                <select id="converter-target-vendor" class="input-dark" style="min-width: 170px; padding: 6px 10px; font-size: 12px; border-color: var(--accent-indigo);" onchange="onConverterTargetChange()">
+                  <option value="cisco_ios">Cisco IOS / XE</option>
+                  <option value="juniper_junos">Juniper Junos OS</option>
+                  <option value="huawei_vrp">Huawei VRP</option>
+                  <option value="fortinet_fortios" selected>Fortinet FortiOS</option>
+                  <option value="paloalto_panos">Palo Alto PAN-OS</option>
+                  <option value="sophos_sfos">Sophos SFOS / XG</option>
+                  <option value="checkpoint_gaia">Check Point Gaia Clish</option>
+                  <option value="arista_eos">Arista EOS</option>
+                  <option value="mikrotik_routeros">MikroTik RouterOS</option>
+                  <option value="hpe_aruba">HPE Aruba AOS-CX</option>
+                </select>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 8px; align-self: flex-end; padding-bottom: 8px;">
+                <label style="font-size: 12px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                  <input type="checkbox" id="converter-harden-toggle" checked style="accent-color: var(--accent-indigo);" onchange="onConverterHardenChange()">
+                  <span>Apply CIS/NIST Baseline Hardening</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <button class="btn btn-primary" id="btn-run-conversion" onclick="translateConfiguration()" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); border: none; padding: 8px 18px; font-weight: 700;">
+                Translate Configuration &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual Panel Editor / Viewer -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <!-- Source Panel -->
+            <div style="display: flex; flex-direction: column;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span style="font-size: 12px; font-weight: 700; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.05em;">Source Configuration</span>
+                <div style="display: flex; gap: 6px;">
+                  <button class="btn-xs" onclick="clearConverterSource()" title="Clear Source Input">Clear</button>
+                </div>
+              </div>
+              <textarea id="converter-source-input" class="input-dark" style="width: 100%; height: 420px; font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 11.5px; line-height: 1.5; padding: 12px; resize: vertical; border-radius: 6px;" placeholder="# Paste any vendor configuration (Cisco, Fortinet, Juniper, Huawei, Palo Alto, Sophos, Check Point, etc.)..." onkeydown="if((event.ctrlKey||event.metaKey) &amp;&amp; event.key === 'Enter') translateConfiguration()"></textarea>
+            </div>
+
+            <!-- Target Panel -->
+            <div style="display: flex; flex-direction: column;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span style="font-size: 12px; font-weight: 700; color: var(--accent-indigo); text-transform: uppercase; letter-spacing: 0.05em;">Target Vendor Output</span>
+                <div style="display: flex; gap: 6px;">
+                  <button class="btn-xs" onclick="copyConvertedCode()" title="Copy converted script">Copy Output</button>
+                  <button class="btn-xs" onclick="downloadConvertedCode()" title="Download as .cfg">Download</button>
+                  <button class="btn-xs" style="background: var(--accent-cyan); color: #020617; font-weight: 700;" onclick="sendConvertedToLivePush()" title="Load directly into Remote Push console">Deploy via Push &rarr;</button>
+                </div>
+              </div>
+              <pre class="code-viewer" id="converter-output-viewer" style="height: 420px; overflow: auto; margin: 0; padding: 12px; font-size: 11.5px; border-radius: 6px; border: 1px solid var(--border-color); background: #060913;"># Converted vendor configuration will appear here after clicking 'Translate Configuration'.</pre>
+            </div>
+          </div>
+
+          <!-- Translation Telemetry & Semantic Extraction Metrics -->
+          <div id="converter-telemetry-card" class="mt-20" style="display: none; background: rgba(15, 23, 42, 0.4); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px 16px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--accent-cyan); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">
+              Semantic AST Extraction &amp; Mapping Telemetry
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; font-size: 12px;">
+              <div style="background: rgba(2, 6, 23, 0.5); padding: 8px 12px; border-radius: 6px;">
+                <span style="color: var(--text-muted); display: block; font-size: 10.5px;">Detected Source</span>
+                <strong id="conv-stat-source" style="color: var(--text-main);">-</strong>
+              </div>
+              <div style="background: rgba(2, 6, 23, 0.5); padding: 8px 12px; border-radius: 6px;">
+                <span style="color: var(--text-muted); display: block; font-size: 10.5px;">Target Vendor</span>
+                <strong id="conv-stat-target" style="color: var(--accent-indigo);">-</strong>
+              </div>
+              <div style="background: rgba(2, 6, 23, 0.5); padding: 8px 12px; border-radius: 6px;">
+                <span style="color: var(--text-muted); display: block; font-size: 10.5px;">Parsed Hostname</span>
+                <strong id="conv-stat-hostname" style="color: var(--accent-green);">-</strong>
+              </div>
+              <div style="background: rgba(2, 6, 23, 0.5); padding: 8px 12px; border-radius: 6px;">
+                <span style="color: var(--text-muted); display: block; font-size: 10.5px;">Interfaces Mapped</span>
+                <strong id="conv-stat-interfaces" style="color: var(--accent-cyan);">-</strong>
+              </div>
+              <div style="background: rgba(2, 6, 23, 0.5); padding: 8px 12px; border-radius: 6px;">
+                <span style="color: var(--text-muted); display: block; font-size: 10.5px;">Static Routes</span>
+                <strong id="conv-stat-routes" style="color: var(--text-main);">-</strong>
+              </div>
+              <div style="background: rgba(2, 6, 23, 0.5); padding: 8px 12px; border-radius: 6px;">
+                <span style="color: var(--text-muted); display: block; font-size: 10.5px;">Firewall Rules</span>
+                <strong id="conv-stat-acls" style="color: var(--text-main);">-</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FLEET & AWX CENTRAL -->
+      <section id="fleet-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Enterprise Fleet Inventory & Central Ansible AWX Controller</h3>
+              <p class="text-muted">Centrally manage Cisco, Juniper, Fortinet, Palo Alto, and Arista assets. Execute fleet-wide security audits and export production AWX project bundles.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="runFleetAudit()">Fleet Security Audit</button>
+              <button class="btn btn-secondary" onclick="downloadAwxBundle()">Download AWX Bundle</button>
+              <button class="btn btn-secondary" onclick="viewAnsibleIni()">View Ansible Inventory</button>
+              <button class="btn btn-secondary" onclick="toggleAddDeviceForm()">Register Device</button>
+            </div>
+          </div>
+
+          <!-- Add Device Inline Form (collapsible) -->
+          <div id="add-device-drawer" style="display: none; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 8px; padding: 18px; margin-bottom: 20px;">
+            <h4 style="margin-bottom: 12px; color: var(--accent-cyan);">Register New Network Device</h4>
+            <div class="grid-3col">
+              <div class="form-group">
+                <label>Hostname / Identifier</label>
+                <input type="text" id="new-dev-name" placeholder="e.g. CORE-SW-01">
+              </div>
+              <div class="form-group">
+                <label>Management IP / FQDN</label>
+                <input type="text" id="new-dev-host" placeholder="192.168.1.10">
+              </div>
+              <div class="form-group">
+                <label>Vendor OS</label>
+                <select id="new-dev-vendor">
+                  <optgroup label="Firewalls &amp; Next-Gen Security">
+                    <option value="fortinet_fortios">Fortinet FortiOS (FortiGate)</option>
+                    <option value="paloalto_panos">Palo Alto Networks PAN-OS</option>
+                    <option value="checkpoint_gaia">Check Point Quantum (Gaia OS)</option>
+                    <option value="cisco_asa">Cisco ASA / Secure Firewall (FTD)</option>
+                    <option value="sonicwall_sonicos">SonicWall SonicOS</option>
+                    <option value="sophos_sfos">Sophos XGS (SFOS)</option>
+                    <option value="watchguard_fireware">WatchGuard Fireware</option>
+                    <option value="pfsense">Netgate pfSense</option>
+                    <option value="opnsense">OPNsense Firewall</option>
+                    <option value="barracuda_fw">Barracuda CloudGen Firewall</option>
+                    <option value="forcepoint_ngfw">Forcepoint NGFW</option>
+                  </optgroup>
+                  <optgroup label="Routers &amp; Edge Systems">
+                    <option value="cisco_ios" selected>Cisco IOS / IOS-XE (ISR / ASR / Catalyst)</option>
+                    <option value="cisco_xr">Cisco IOS-XR (Service Provider)</option>
+                    <option value="juniper_junos">Juniper Networks Junos (MX / PTX / SRX)</option>
+                    <option value="huawei_vrp">Huawei NetEngine (VRP)</option>
+                    <option value="mikrotik_routeros">MikroTik RouterOS (Cloud Core Router CCR)</option>
+                    <option value="nokia_sros">Nokia 7750 Service Router (SR OS)</option>
+                    <option value="ubiquiti_edgeos">Ubiquiti EdgeMAX (EdgeOS)</option>
+                    <option value="vyos">VyOS Universal Router</option>
+                  </optgroup>
+                  <optgroup label="Enterprise &amp; Data Center Switches">
+                    <option value="arista_eos">Arista Networks EOS (Spine / Leaf)</option>
+                    <option value="cisco_nxos">Cisco Nexus (NX-OS Data Center)</option>
+                    <option value="hpe_aruba">HPE Aruba Networking (AOS-CX / ProCurve)</option>
+                    <option value="dell_os10">Dell EMC PowerSwitch (SmartFabric OS10)</option>
+                    <option value="extreme_exos">Extreme Networks (ExtremeXOS / VOSS)</option>
+                    <option value="brocade_fastiron">Ruckus / Brocade ICX (FastIron)</option>
+                    <option value="allied_telesis">Allied Telesis (AlliedWare Plus)</option>
+                    <option value="f5_bigip">F5 Networks BIG-IP (TMOS)</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Device Group</label>
+                <select id="new-dev-group">
+                  <option value="routers">routers</option>
+                  <option value="switches">switches</option>
+                  <option value="firewalls">firewalls</option>
+                  <option value="edge">edge</option>
+                  <option value="core">core</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Environment</label>
+                <select id="new-dev-env">
+                  <option value="production">production</option>
+                  <option value="staging">staging</option>
+                  <option value="lab">lab</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>SSH Port</label>
+                <input type="number" id="new-dev-port" value="22">
+              </div>
+            </div>
+            <div style="margin-top: 12px; display: flex; gap: 10px;">
+              <button class="btn btn-primary" onclick="submitNewDevice()">Save Device</button>
+              <button class="btn btn-secondary" onclick="toggleAddDeviceForm()">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Ansible INI Modal/Viewer -->
+          <div id="ansible-ini-box" style="display: none; background: #05070a; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span style="font-weight: 700; color: var(--accent-cyan);">Generated Ansible Inventory (hosts.ini)</span>
+              <div>
+                <button class="sample-btn" onclick="copyAnsibleIni()">Copy INI</button>
+                <button class="sample-btn" onclick="document.getElementById('ansible-ini-box').style.display='none'">Close</button>
+              </div>
+            </div>
+            <pre id="ansible-ini-pre" style="font-family: var(--font-mono); font-size: 12px; color: #a7f3d0; max-height: 250px; overflow-y: auto;"></pre>
+          </div>
+
+          <!-- Fleet Summary Cards -->
+          <div class="fleet-summary-grid">
+            <div class="fleet-stat-card">
+              <div class="text-muted">Fleet Compliance</div>
+              <div class="fleet-stat-val" id="fleet-compliance-val" style="color: var(--accent-green);">--%</div>
+            </div>
+            <div class="fleet-stat-card">
+              <div class="text-muted">Total Devices</div>
+              <div class="fleet-stat-val" id="fleet-total-val" style="color: var(--accent-blue);">0</div>
+            </div>
+            <div class="fleet-stat-card">
+              <div class="text-muted">Compliant Assets</div>
+              <div class="fleet-stat-val" id="fleet-compliant-val" style="color: var(--accent-green);">0</div>
+            </div>
+            <div class="fleet-stat-card">
+              <div class="text-muted">Vulnerable Assets</div>
+              <div class="fleet-stat-val" id="fleet-vulnerable-val" style="color: var(--accent-red);">0</div>
+            </div>
+            <div class="fleet-stat-card">
+              <div class="text-muted">Critical Violations</div>
+              <div class="fleet-stat-val" id="fleet-criticals-val" style="color: var(--accent-amber);">0</div>
+            </div>
+          </div>
+
+          <!-- Real-Time Fleet Inventory Table -->
+          <h4 style="margin-bottom: 12px;">Registered Enterprise Device Inventory</h4>
+          <table class="findings-table">
+            <thead>
+              <tr>
+                <th>Device Name</th>
+                <th>Host IP / FQDN</th>
+                <th>Vendor Engine</th>
+                <th>Group</th>
+                <th>Environment</th>
+                <th>Compliance Grade</th>
+                <th>Last Audit</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="fleet-inventory-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+
+          <!-- Fleet Risk Heatmap -->
+          <h4 style="margin-top: 28px; margin-bottom: 12px;">Fleet Security Risk Heatmap</h4>
+          <div class="fleet-heatmap-grid" id="fleet-heatmap-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: LIVE REMOTE SSH OPS -->
+      <section id="live-tab" class="tab-panel active">
+        <!-- Connected Devices Fleet Bar & Active Session Switcher -->
+        <div class="card mb-20" id="connected-fleet-bar" style="display: none; padding: 16px 20px;">
+          <div class="card-header" style="margin-bottom: 12px;">
+            <div>
+              <h3 style="font-size: 15px;">Active Connected Infrastructure Nodes</h3>
+              <p class="text-muted" style="margin-top: 3px; font-size: 12px;">Multi-device session registry. Click any connected device chip to toggle active telemetry and security controls.</p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <span class="badge badge-success" id="fleet-active-count-badge">0 Devices Online</span>
+              <button class="btn btn-secondary btn-sm" id="btn-add-fleet-device" onclick="prepareAddNewDevice()">+ Connect Another Device</button>
+            </div>
+          </div>
+          <div class="fleet-devices-grid" id="fleet-devices-grid"></div>
+        </div>
+
+        <!-- Live Connected Device Telemetry Banner (Dynamic) -->
+        <div id="live-device-telemetry-container" style="display: none;"></div>
+
+        <!-- Compliance Gaps & Auto-Remediation Hub (Dynamic) -->
+        <div id="live-remediation-hub" style="display: none;">
+          <button id="btn-copy-hub-code" style="display:none;"></button>
+          <pre id="hub-code-pre" style="display:none;"></pre>
+        </div>
+
+        <div class="grid-2col">
+          <!-- Left: Pull Live Configuration -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Live Remote Configuration Pull (SSH)</h3>
+              <span class="badge badge-success">Agentless Direct Connect</span>
+            </div>
+            <p class="text-muted mb-16">Connects over SSH via interactive shell, handles vendor-specific terminal paging, pulls running config, and runs automated security evaluation.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Target Host IP / FQDN</label>
+                <input type="text" id="live-pull-host" placeholder="e.g. 192.168.1.1" value="">
+              </div>
+              <div class="form-group">
+                <label>SSH Port</label>
+                <input type="number" id="live-pull-port" value="22">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="live-pull-user" placeholder="admin" value="">
+              </div>
+              <div class="form-group">
+                <label>Password / Vault Payload</label>
+                <input type="password" id="live-pull-pass" placeholder="Password or $ANSIBLE_VAULT string">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Vendor OS</label>
+                <select id="live-pull-vendor">
+                  <optgroup label="Firewalls &amp; Next-Gen Security">
+                    <option value="fortinet_fortios" selected>Fortinet FortiOS (FortiGate)</option>
+                    <option value="paloalto_panos">Palo Alto Networks PAN-OS</option>
+                    <option value="checkpoint_gaia">Check Point Quantum (Gaia OS)</option>
+                    <option value="cisco_asa">Cisco ASA / Secure Firewall (FTD)</option>
+                    <option value="sonicwall_sonicos">SonicWall SonicOS</option>
+                    <option value="sophos_sfos">Sophos XGS (SFOS)</option>
+                    <option value="watchguard_fireware">WatchGuard Fireware</option>
+                    <option value="pfsense">Netgate pfSense</option>
+                    <option value="opnsense">OPNsense Firewall</option>
+                    <option value="barracuda_fw">Barracuda CloudGen Firewall</option>
+                    <option value="forcepoint_ngfw">Forcepoint NGFW</option>
+                  </optgroup>
+                  <optgroup label="Routers &amp; Edge Systems">
+                    <option value="cisco_ios">Cisco IOS / IOS-XE (ISR / ASR / Catalyst)</option>
+                    <option value="cisco_xr">Cisco IOS-XR (Service Provider)</option>
+                    <option value="juniper_junos">Juniper Networks Junos (MX / PTX / SRX)</option>
+                    <option value="huawei_vrp">Huawei NetEngine (VRP)</option>
+                    <option value="mikrotik_routeros">MikroTik RouterOS (Cloud Core Router CCR)</option>
+                    <option value="nokia_sros">Nokia 7750 Service Router (SR OS)</option>
+                    <option value="ubiquiti_edgeos">Ubiquiti EdgeMAX (EdgeOS)</option>
+                    <option value="vyos">VyOS Universal Router</option>
+                  </optgroup>
+                  <optgroup label="Enterprise &amp; Data Center Switches">
+                    <option value="arista_eos">Arista Networks EOS (Spine / Leaf)</option>
+                    <option value="cisco_nxos">Cisco Nexus (NX-OS Data Center)</option>
+                    <option value="hpe_aruba">HPE Aruba Networking (AOS-CX / ProCurve)</option>
+                    <option value="dell_os10">Dell EMC PowerSwitch (SmartFabric OS10)</option>
+                    <option value="extreme_exos">Extreme Networks (ExtremeXOS / VOSS)</option>
+                    <option value="brocade_fastiron">Ruckus / Brocade ICX (FastIron)</option>
+                    <option value="allied_telesis">Allied Telesis (AlliedWare Plus)</option>
+                    <option value="f5_bigip">F5 Networks BIG-IP (TMOS)</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Vault Decryption Password (Optional)</label>
+                <input type="password" id="live-pull-vault-key" placeholder="Vault password if encrypted">
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-live-pull" onclick="executeLivePull()">Pull Running Configuration & Audit</button>
+            <div id="live-pull-status" style="margin-top: 14px;"></div>
+          </div>
+
+          <!-- Right: Push Live Configuration -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Live Remote Configuration Push (SSH)</h3>
+              <span class="badge badge-warn">Config & Memory Write</span>
+            </div>
+            <p class="text-muted mb-16">Pushes remediation commands directly into configuration mode, commits changes, and writes to non-volatile memory (NVRAM / startup-config).</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Target Host IP</label>
+                <input type="text" id="live-push-host" placeholder="e.g. 192.168.1.1" value="">
+              </div>
+              <div class="form-group">
+                <label>SSH Port</label>
+                <input type="number" id="live-push-port" value="22">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="live-push-user" placeholder="admin" value="">
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="live-push-pass" placeholder="Password">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Target Vendor OS</label>
+              <select id="live-push-vendor">
+                <optgroup label="Firewalls &amp; Next-Gen Security">
+                  <option value="fortinet_fortios" selected>Fortinet FortiOS (FortiGate)</option>
+                  <option value="paloalto_panos">Palo Alto Networks PAN-OS</option>
+                  <option value="checkpoint_gaia">Check Point Quantum (Gaia OS)</option>
+                  <option value="cisco_asa">Cisco ASA / Secure Firewall (FTD)</option>
+                  <option value="sonicwall_sonicos">SonicWall SonicOS</option>
+                  <option value="sophos_sfos">Sophos XGS (SFOS)</option>
+                  <option value="watchguard_fireware">WatchGuard Fireware</option>
+                  <option value="pfsense">Netgate pfSense</option>
+                  <option value="opnsense">OPNsense Firewall</option>
+                  <option value="barracuda_fw">Barracuda CloudGen Firewall</option>
+                  <option value="forcepoint_ngfw">Forcepoint NGFW</option>
+                </optgroup>
+                <optgroup label="Routers &amp; Edge Systems">
+                  <option value="cisco_ios">Cisco IOS / IOS-XE (ISR / ASR / Catalyst)</option>
+                  <option value="cisco_xr">Cisco IOS-XR (Service Provider)</option>
+                  <option value="juniper_junos">Juniper Networks Junos (MX / PTX / SRX)</option>
+                  <option value="huawei_vrp">Huawei NetEngine (VRP)</option>
+                  <option value="mikrotik_routeros">MikroTik RouterOS (Cloud Core Router CCR)</option>
+                  <option value="nokia_sros">Nokia 7750 Service Router (SR OS)</option>
+                  <option value="ubiquiti_edgeos">Ubiquiti EdgeMAX (EdgeOS)</option>
+                  <option value="vyos">VyOS Universal Router</option>
+                </optgroup>
+                <optgroup label="Enterprise &amp; Data Center Switches">
+                  <option value="arista_eos">Arista Networks EOS (Spine / Leaf)</option>
+                  <option value="cisco_nxos">Cisco Nexus (NX-OS Data Center)</option>
+                  <option value="hpe_aruba">HPE Aruba Networking (AOS-CX / ProCurve)</option>
+                  <option value="dell_os10">Dell EMC PowerSwitch (SmartFabric OS10)</option>
+                  <option value="extreme_exos">Extreme Networks (ExtremeXOS / VOSS)</option>
+                  <option value="brocade_fastiron">Ruckus / Brocade ICX (FastIron)</option>
+                  <option value="allied_telesis">Allied Telesis (AlliedWare Plus)</option>
+                  <option value="f5_bigip">F5 Networks BIG-IP (TMOS)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
+                <label style="margin-bottom: 0;">Configuration Commands (One per line)</label>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button class="sample-btn" type="button" onclick="loadRemediationCommandsToPush()" title="Load commands to remediate active audit findings">Load Current Audit Fixes</button>
+                  <button class="sample-btn" type="button" onclick="loadVendorPreset('fortinet')">Fortinet Fix</button>
+                  <button class="sample-btn" type="button" onclick="loadVendorPreset('paloalto')">Palo Alto Fix</button>
+                  <button class="sample-btn" type="button" onclick="loadVendorPreset('checkpoint')">Check Point Fix</button>
+                  <button class="sample-btn" type="button" onclick="loadVendorPreset('cisco')">Cisco Fix</button>
+                  <button class="sample-btn" type="button" onclick="loadVendorPreset('juniper')">Juniper Fix</button>
+                  <button class="sample-btn" type="button" onclick="loadVendorPreset('arista')">Arista Fix</button>
+                  <button class="sample-btn" type="button" onclick="loadVendorPreset('aruba')">HPE Aruba Fix</button>
+                  <button class="sample-btn" type="button" onclick="loadVendorPreset('sonicwall')">SonicWall Fix</button>
+                  <button class="sample-btn" type="button" onclick="loadVendorPreset('mikrotik')">MikroTik Fix</button>
+                </div>
+              </div>
+              <textarea id="live-push-commands" rows="8" placeholder="config system interface&#10;    edit &quot;port1&quot;&#10;        set allowaccess ping https ssh&#10;    next&#10;end"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+              <button class="btn btn-danger" id="btn-live-push" onclick="executeLivePush()">Push Configuration to Device</button>
+              <button class="btn btn-primary" type="button" onclick="verifyAndReAuditDevice()" style="background: #22c55e; border-color: #22c55e; color: #020617; font-weight: 700;">Verify &amp; Re-Audit Device</button>
+            </div>
+            <div id="live-push-status" class="mt-8 text-muted" style="font-size: 12px;"></div>
+
+            <!-- Terminal Output Console -->
+            <h4 style="margin-top: 16px; margin-bottom: 8px;">Live Device SSH Console Exchange</h4>
+            <div class="terminal-console" id="live-ssh-console">[SecOps Terminal Ready. Connect to view interactive exchange...]</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CONTINUOUS AUDIT SCHEDULER & HISTORY -->
+      <section id="scheduler-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Continuous Automated Fleet Audits & Compliance Drift Monitor</h3>
+              <p class="text-muted">Performs automated recurring security audits in the background, tracks posture drift over time, and triggers SIEM/Slack Webhooks upon compliance degradation.</p>
+            </div>
+            <div id="scheduler-status-pill" class="scheduler-badge scheduler-stopped">SCHEDULER STOPPED</div>
+          </div>
+
+          <!-- Controls Bar -->
+          <div class="scheduler-ctrl-bar">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Audit Frequency (Minutes)</label>
+              <input type="number" id="sched-interval" value="60" min="1" style="width: 110px;">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Alert Threshold (% Compliance)</label>
+              <input type="number" id="sched-threshold" value="80.0" min="0" max="100" step="5" style="width: 110px;">
+            </div>
+            <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 240px;">
+              <label>Alert Webhook URL (Slack / Teams / Splunk)</label>
+              <input type="url" id="sched-webhook" placeholder="https://hooks.slack.com/services/..." value="">
+            </div>
+            <div style="display: flex; gap: 8px; align-self: flex-end;">
+              <button class="btn btn-secondary" onclick="saveSchedulerConfig()">Save Configuration</button>
+              <button class="btn btn-primary" id="btn-sched-toggle" onclick="toggleScheduler()">Start Scheduler</button>
+              <button class="btn btn-secondary" onclick="runScheduledAuditNow()">Trigger Audit Now</button>
+            </div>
+          </div>
+
+          <!-- Historical Runs Table -->
+          <h4 style="margin-bottom: 12px;">Continuous Compliance Drift & Audit History Log</h4>
+          <table class="findings-table">
+            <thead>
+              <tr>
+                <th>Execution Run ID</th>
+                <th>Timestamp (UTC)</th>
+                <th>Target Fleet</th>
+                <th>Devices Audited</th>
+                <th>Compliance Score</th>
+                <th>Fleet Grade</th>
+                <th>Critical Violations</th>
+                <th>Alert Status</th>
+              </tr>
+            </thead>
+            <tbody id="scheduler-history-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: GOLDEN BASELINES & TEMPLATES -->
+      <section id="templates-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Enterprise Golden Configuration Baseline Generator</h3>
+              <p class="text-muted">Generate parameterized, CIS-compliant hardening templates with Jinja2 syntax for Cisco, Juniper, Fortinet, Palo Alto, and Arista, or verify running-configs against golden baselines.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button class="btn btn-primary" onclick="renderGoldenBaseline()">Render Golden Baseline</button>
+              <button class="btn btn-secondary" onclick="auditAgainstGoldenBaseline()">Audit Config vs Baseline</button>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <!-- Left: Corporate Parameter Configuration -->
+            <div>
+              <h4 style="margin-bottom: 12px; color: var(--accent-cyan);">Corporate Baseline Policy Parameters</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Target Vendor Architecture</label>
+                  <select id="tmpl-vendor">
+                    <optgroup label="Firewalls &amp; Next-Gen Security">
+                      <option value="fortinet_fortios">Fortinet FortiOS (FortiGate)</option>
+                      <option value="paloalto_panos">Palo Alto PAN-OS (XML)</option>
+                      <option value="checkpoint_gaia">Check Point Quantum (Gaia OS)</option>
+                      <option value="cisco_asa">Cisco ASA / Secure Firewall (FTD)</option>
+                      <option value="sonicwall_sonicos">SonicWall SonicOS</option>
+                      <option value="sophos_sfos">Sophos XGS (SFOS)</option>
+                      <option value="watchguard_fireware">WatchGuard Fireware</option>
+                      <option value="pfsense">Netgate pfSense</option>
+                      <option value="opnsense">OPNsense Firewall</option>
+                      <option value="barracuda_fw">Barracuda CloudGen Firewall</option>
+                      <option value="forcepoint_ngfw">Forcepoint NGFW</option>
+                    </optgroup>
+                    <optgroup label="Routers &amp; Edge Systems">
+                      <option value="cisco_ios" selected>Cisco IOS / IOS-XE</option>
+                      <option value="cisco_xr">Cisco IOS-XR</option>
+                      <option value="juniper_junos">Juniper Junos</option>
+                      <option value="huawei_vrp">Huawei NetEngine (VRP)</option>
+                      <option value="mikrotik_routeros">MikroTik RouterOS</option>
+                      <option value="nokia_sros">Nokia 7750 SR OS</option>
+                      <option value="ubiquiti_edgeos">Ubiquiti EdgeMAX</option>
+                      <option value="vyos">VyOS Universal Router</option>
+                    </optgroup>
+                    <optgroup label="Enterprise &amp; Data Center Switches">
+                      <option value="arista_eos">Arista EOS</option>
+                      <option value="cisco_nxos">Cisco Nexus (NX-OS)</option>
+                      <option value="hpe_aruba">HPE Aruba Networking</option>
+                      <option value="dell_os10">Dell EMC PowerSwitch (OS10)</option>
+                      <option value="extreme_exos">Extreme Networks (ExtremeXOS)</option>
+                      <option value="brocade_fastiron">Ruckus / Brocade ICX</option>
+                      <option value="allied_telesis">Allied Telesis (AlliedWare Plus)</option>
+                      <option value="f5_bigip">F5 Networks BIG-IP</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Hostname</label>
+                  <input type="text" id="tmpl-hostname" value="CORE-SEC-01">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Corporate Domain Name</label>
+                  <input type="text" id="tmpl-domain" value="enterprise.corp">
+                </div>
+                <div class="form-group">
+                  <label>SSH Inactivity Timeout (Minutes)</label>
+                  <input type="number" id="tmpl-ssh-timeout" value="10">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Central Syslog Servers (Comma-Separated)</label>
+                  <input type="text" id="tmpl-syslog" value="10.10.10.50, 10.10.10.51">
+                </div>
+                <div class="form-group">
+                  <label>Authoritative NTP Servers</label>
+                  <input type="text" id="tmpl-ntp" value="10.10.10.10, 10.10.10.11">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>TACACS+ / AAA Servers</label>
+                  <input type="text" id="tmpl-aaa" value="10.10.10.100">
+                </div>
+                <div class="form-group">
+                  <label>SNMPv3 Monitor Username</label>
+                  <input type="text" id="tmpl-snmp-user" value="secops_monitor">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Mandatory MOTD Warning Banner</label>
+                <textarea id="tmpl-banner" rows="3">AUTHORIZED ACCESS ONLY. ALL ACTIVITIES ARE MONITORED AND AUDITED UNDER CORPORATE SECURITY POLICY.</textarea>
+              </div>
+            </div>
+
+            <!-- Right: Rendered Golden Baseline / Audit Checklist -->
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h4 style="color: var(--accent-cyan);">Generated Golden Baseline Output</h4>
+                <button class="sample-btn" onclick="copyRenderedTemplate()">Copy Baseline</button>
+              </div>
+              <textarea id="tmpl-rendered-output" rows="14" readonly class="code-preview" style="width: 100%; font-family: var(--font-mono); font-size: 12px;"></textarea>
+
+              <div id="tmpl-checklist-box" style="display: none; margin-top: 16px;">
+                <h4 style="margin-bottom: 8px;">Baseline Compliance Verification Results</h4>
+                <div id="tmpl-checklist-items" class="checklist-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: TITANIA NIPPER COMPLIANCE & ADVANCED PDF REPORT VIEW -->
+      <section id="compliance-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Executive Cybersecurity Compliance Audit &amp; PDF Report</h3>
+              <p class="text-muted" style="margin: 4px 0 0 0; font-size: 12.5px;">Official publication-grade audit report aligned with CIS Benchmarks, NIST SP 800-53, PCI-DSS v4.0, DISA STIG, ISO 27001, SOC 2, and HIPAA.</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-sm" onclick="printComplianceReport()" style="display:inline-flex; align-items:center; gap:6px; font-weight:700;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                <span>Print to PDF / Save as PDF</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="openFullscreenPdfView()" style="display:inline-flex; align-items:center; gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                <span>Fullscreen PDF View ↗</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" id="btn-download-html" onclick="downloadExecutiveReport('html')">Export Standalone HTML</button>
+              <button class="btn btn-secondary btn-sm" onclick="exportExecutiveMarkdown()">Export Markdown</button>
+              <button class="btn btn-secondary btn-sm" onclick="exportAuditFindingsCsv()">Export CSV</button>
+            </div>
+          </div>
+
+          <!-- Hidden legacy containers for DOM query integrity -->
+          <div style="display: none;">
+            <span id="comp-score-pct">--%</span>
+            <span id="comp-score-grade">Grade: -</span>
+            <span id="comp-score-cis">--%</span>
+            <span id="comp-score-nist">--%</span>
+            <span id="comp-score-pci">--%</span>
+            <span id="comp-score-iso">--%</span>
+            <span id="comp-score-soc2">--%</span>
+            <span id="comp-score-hipaa">--%</span>
+            <span id="comp-score-stig">--%</span>
+            <div id="comp-executive-summary">Run an audit to view executive-level risk exposure analysis and posture grading.</div>
+            <div id="compliance-roadmap-container"></div>
+          </div>
+
+          <!-- Advanced Interactive Executive PDF Document Viewport -->
+          <div id="compliance-pdf-container" class="executive-pdf-viewport">
+            <div class="pdf-page-simulated">
+              <div style="text-align: center; padding: 60px 20px; color: #64748b;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" style="margin-bottom: 14px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <div style="font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Awaiting Device Audit Telemetry</div>
+                <div style="font-size: 13px; max-width: 480px; margin: 0 auto; line-height: 1.5;">Connect a network firewall, router, or switch in <strong>Remote Device Access</strong> or execute a configuration audit to generate this publication-grade CISO Compliance PDF Report.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: CENTRALIZED SECURITY LOG ANALYTICS & SIEM HUB -->
+      <section id="logs-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Centralized Security Log Analytics &amp; SIEM Threat Analyzer</h3>
+              <p class="text-muted" style="margin: 4px 0 0 0; font-size: 12.5px;">Live multi-vendor log stream parsing, automated brute-force / port-scan detection, and instant CLI mitigation push.</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-sm" id="btn-pull-logs" onclick="pullLiveDeviceLogs()">Pull Live Logs (SSH)</button>
+              <button class="btn btn-secondary btn-sm" onclick="loadSampleLogStream()">Load Attack Scenario</button>
+              <button class="btn btn-secondary btn-sm" onclick="exportLogsCsv()">Export CSV</button>
+              <button class="sample-btn" onclick="clearCentralLogs()" style="color: var(--accent-red);">Clear Buffer</button>
+            </div>
+          </div>
+
+          <!-- Top Telemetry Scorecards -->
+          <div class="scorecard-grid">
+            <div class="score-card">
+              <div class="score-card-title">Total Logs Ingested</div>
+              <div class="score-card-value" id="siem-total-logs" style="color: var(--accent-cyan);">0</div>
+              <div class="score-card-sub">Normalized Multi-Vendor Events</div>
+            </div>
+            <div class="score-card">
+              <div class="score-card-title">Critical &amp; Alert Threats</div>
+              <div class="score-card-value" id="siem-crit-count" style="color: var(--accent-red);">0</div>
+              <div class="score-card-sub">Immediate Response Required</div>
+            </div>
+            <div class="score-card">
+              <div class="score-card-title">Blocked Perimeter Probes</div>
+              <div class="score-card-value" id="siem-blocked-count" style="color: var(--accent-amber);">0</div>
+              <div class="score-card-sub">Policy Denials &amp; Drops</div>
+            </div>
+            <div class="score-card">
+              <div class="score-card-title">Authentication Failures</div>
+              <div class="score-card-value" id="siem-auth-fail-count" style="color: var(--accent-red);">0</div>
+              <div class="score-card-sub">SSH / Admin Brute-Force</div>
+            </div>
+            <div class="score-card">
+              <div class="score-card-title">Active Device Feeds</div>
+              <div class="score-card-value" id="siem-active-sources" style="color: var(--accent-green);">0</div>
+              <div class="score-card-sub">Firewalls, Routers &amp; Switches</div>
+            </div>
+          </div>
+
+          <!-- SIEM Anomaly Alerts -->
+          <div class="card mt-20" style="background: rgba(15, 23, 42, 0.4); border-color: rgba(239, 68, 68, 0.3);">
+            <div class="card-header" style="border-bottom: 1px solid rgba(239, 68, 68, 0.2); padding-bottom: 10px;">
+              <h4 style="color: var(--accent-red); display: flex; align-items: center; gap: 8px; margin: 0;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                Correlated Security Anomalies &amp; Automated Mitigation
+              </h4>
+              <span class="badge badge-danger">Real-Time Threat Detection</span>
+            </div>
+            <div id="siem-anomalies-list" style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px;">
+              <div style="padding: 24px; text-align: center; border: 1px dashed var(--border-color); border-radius: 6px; color: var(--text-muted);">
+                Zero active anomalies. Infrastructure posture normal or awaiting log telemetry.
+              </div>
+            </div>
+          </div>
+
+          <!-- Log Search and Filter Toolbar -->
+          <div class="card mt-20">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px;">
+              <div style="flex: 1; min-width: 240px;">
+                <input type="text" id="log-search-input" oninput="filterLogsTable()" placeholder="Search logs by IP, message, vendor, subsystem, action..." style="width: 100%;">
+              </div>
+              <div style="min-width: 150px;">
+                <select id="log-filter-device" onchange="filterLogsTable()" style="width: 100%;">
+                  <option value="all">All Devices</option>
+                </select>
+              </div>
+              <div style="min-width: 140px;">
+                <select id="log-filter-severity" onchange="filterLogsTable()" style="width: 100%;">
+                  <option value="all">All Severities</option>
+                  <option value="CRITICAL">Critical &amp; Alert</option>
+                  <option value="WARNING">Warning</option>
+                  <option value="NOTICE">Notice</option>
+                  <option value="INFO">Information</option>
+                </select>
+              </div>
+              <div style="min-width: 140px;">
+                <select id="log-filter-subsystem" onchange="filterLogsTable()" style="width: 100%;">
+                  <option value="all">All Subsystems</option>
+                  <option value="AUTH">Authentication</option>
+                  <option value="PERIMETER">Perimeter &amp; ACL</option>
+                  <option value="FIREWALL_POLICY">Firewall Policy</option>
+                  <option value="SYSTEM">System &amp; OS</option>
+                  <option value="VPN">VPN &amp; Tunnel</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Normalized Logs Table -->
+            <div class="table-container" style="max-height: 520px; overflow-y: auto;">
+              <table class="data-table" id="central-logs-table" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th style="width: 155px;">Timestamp (UTC)</th>
+                    <th style="width: 140px;">Device Host</th>
+                    <th style="width: 95px;">Severity</th>
+                    <th style="width: 120px;">Subsystem</th>
+                    <th style="width: 110px;">Action</th>
+                    <th style="width: 220px;">Source &rarr; Destination</th>
+                    <th>Security Message / Raw Telemetry</th>
+                  </tr>
+                </thead>
+                <tbody id="central-logs-tbody">
+                  <tr>
+                    <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                      Loading normalized telemetry records...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--text-muted);">
+              <span id="logs-showing-count">Showing 0 log entries</span>
+              <span>Central SIEM Ingestion Active &bull; AES-256 Memory Encrypted</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: MANAGEENGINE NCM DRIFT -->
+      <section id="drift-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3>ManageEngine NCM Style Configuration Drift Tracking</h3>
+            <span class="badge badge-ai">Gold Baseline Tracking</span>
+          </div>
+
+          <div class="grid-2col">
+            <div class="form-group">
+              <label>Authorized Gold Baseline Configuration</label>
+              <textarea id="drift-baseline-input" rows="10" placeholder="Paste approved gold standard configuration here..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Current Live Running Configuration</label>
+              <textarea id="drift-current-input" rows="10" placeholder="Paste current running configuration to compare against baseline..."></textarea>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button class="btn btn-primary" onclick="runDriftAnalysis()">Run Drift Detection</button>
+            <button class="sample-btn" onclick="loadDriftSample()">Load Drift Test Sample</button>
+          </div>
+
+          <div id="drift-results-box" style="display: none; margin-top: 20px;">
+            <div class="scorecard-grid">
+              <div class="score-card">
+                <div class="score-card-title">Drift Status</div>
+                <div class="score-card-value" id="drift-status-val">NO DRIFT</div>
+              </div>
+              <div class="score-card">
+                <div class="score-card-title">Lines Added</div>
+                <div class="score-card-value" id="drift-added-val" style="color: var(--accent-green);">0</div>
+              </div>
+              <div class="score-card">
+                <div class="score-card-title">Lines Removed</div>
+                <div class="score-card-value" id="drift-removed-val" style="color: var(--accent-red);">0</div>
+              </div>
+              <div class="score-card">
+                <div class="score-card-title">Security Critical Drift</div>
+                <div class="score-card-value" id="drift-sec-val" style="color: var(--accent-amber);">0</div>
+              </div>
+            </div>
+
+            <div class="card mt-20">
+              <h4>ManageEngine Style Configuration Difference Report</h4>
+              <pre class="diff-viewer" id="drift-diff-content"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: ANSIBLE DUAL-MODE RUNNER -->
+      <section id="ansible-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3>Ansible Automation Runner (Dual-Mode Auditing & Remediation)</h3>
+            <span class="badge badge-success">Official Network Collections</span>
+          </div>
+
+          <p class="text-muted mb-16">
+            Execute Ansible Playbooks in dual mode: <strong>Check Mode (--check)</strong> verifies current device compliance without writing changes;
+            <strong>Remediation Mode</strong> executes authorized configuration changes with deterministic rollback safeguarding.
+          </p>
+
+          <div class="button-group mb-16">
+            <button class="btn btn-primary" onclick="executeAnsibleCheckMode()">Execute Check Mode (--check)</button>
+            <button class="btn btn-warn" onclick="executeAnsiblePush()">Execute Automated Remediation</button>
+          </div>
+
+          <div id="ansible-execution-box" style="display: none;">
+            <div class="scan-summary-bar mb-16">
+              <div>Execution Mode: <strong id="ansible-exec-mode">CHECK MODE</strong></div>
+              <div>Total Tasks: <span id="ansible-tasks-total">0</span></div>
+              <div>Failed Tasks: <span id="ansible-tasks-failed" class="badge badge-danger">0</span></div>
+              <div>Changed Tasks: <span id="ansible-tasks-changed" class="badge badge-warn">0</span></div>
+            </div>
+
+            <div id="ansible-tasks-container"></div>
+          </div>
+          <div id="ansible-execution-output" style="display: none; margin-top: 14px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 9: PERIMETER SCANNER -->
+      <section id="scanner-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3>Remote Uncredentialed Perimeter Scanner (Nmap Integration)</h3>
+            <span class="badge badge-neutral">Attack Surface Probing</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Target IP / Hostname</label>
+              <input type="text" id="scan-target" value="" placeholder="e.g. 192.168.1.1">
+            </div>
+            <div class="form-group">
+              <label>Port Scanning Scope</label>
+              <select id="scan-ports-preset">
+                <option value="mgmt">Core Management Plane (22, 23, 80, 161, 443, 830, 8080)</option>
+                <option value="all">Full Network Infra Profile (All 19 Standard Ports)</option>
+              </select>
+            </div>
+            <div class="form-group" style="align-self: flex-end;">
+              <button class="btn btn-primary" onclick="runRemoteScan()">Launch Perimeter Scan</button>
+            </div>
+          </div>
+
+          <div id="scan-results-box" style="display: none; margin-top: 20px;">
+            <div class="scan-summary-bar">
+              <div>Target: <strong id="scan-res-ip">-</strong></div>
+              <div>Perimeter Risk: <span class="badge badge-danger" id="scan-res-risk">CRITICAL</span></div>
+              <div>Exposed Management Planes: <span id="scan-res-mgmt" class="text-warn">None</span></div>
+            </div>
+            <table class="findings-table mt-20">
+              <thead>
+                <tr>
+                  <th>Port</th>
+                  <th>Service</th>
+                  <th>Status</th>
+                  <th>Service Banner & TLS Inspection</th>
+                  <th>Security Finding</th>
+                </tr>
+              </thead>
+              <tbody id="scan-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ATTACK SURFACE CORRELATION -->
+      <section id="correlate-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Perimeter-to-Configuration Attack Surface Correlation</h3>
+              <p class="text-muted">Correlates external Nmap perimeter socket probes with interior device configurations and firewall rules to confirm active exploit pathways.</p>
+            </div>
+            <button class="btn btn-primary" onclick="runAttackSurfaceCorrelation()">Execute Attack Correlation</button>
+          </div>
+
+          <div class="grid-2col">
+            <!-- Left: Inputs -->
+            <div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Target Host IP / FQDN</label>
+                  <input type="text" id="corr-target-host" value="" placeholder="e.g. 192.168.1.1">
+                </div>
+                <div class="form-group">
+                  <label>Vendor Architecture</label>
+                  <select id="corr-vendor">
+                    <optgroup label="Firewalls &amp; Next-Gen Security">
+                      <option value="fortinet_fortios">Fortinet FortiOS (FortiGate)</option>
+                      <option value="paloalto_panos">Palo Alto Networks PAN-OS</option>
+                      <option value="checkpoint_gaia">Check Point Quantum (Gaia OS)</option>
+                      <option value="cisco_asa">Cisco ASA / Secure Firewall (FTD)</option>
+                      <option value="sonicwall_sonicos">SonicWall SonicOS</option>
+                      <option value="sophos_sfos">Sophos XGS (SFOS)</option>
+                      <option value="watchguard_fireware">WatchGuard Fireware</option>
+                      <option value="pfsense">Netgate pfSense</option>
+                      <option value="opnsense">OPNsense Firewall</option>
+                      <option value="barracuda_fw">Barracuda CloudGen Firewall</option>
+                      <option value="forcepoint_ngfw">Forcepoint NGFW</option>
+                    </optgroup>
+                    <optgroup label="Routers &amp; Edge Systems">
+                      <option value="cisco_ios" selected>Cisco IOS / IOS-XE (ISR / ASR / Catalyst)</option>
+                      <option value="cisco_xr">Cisco IOS-XR (Service Provider)</option>
+                      <option value="juniper_junos">Juniper Networks Junos (MX / PTX / SRX)</option>
+                      <option value="huawei_vrp">Huawei NetEngine (VRP)</option>
+                      <option value="mikrotik_routeros">MikroTik RouterOS (Cloud Core Router CCR)</option>
+                      <option value="nokia_sros">Nokia 7750 Service Router (SR OS)</option>
+                      <option value="ubiquiti_edgeos">Ubiquiti EdgeMAX (EdgeOS)</option>
+                      <option value="vyos">VyOS Universal Router</option>
+                    </optgroup>
+                    <optgroup label="Enterprise &amp; Data Center Switches">
+                      <option value="arista_eos">Arista Networks EOS (Spine / Leaf)</option>
+                      <option value="cisco_nxos">Cisco Nexus (NX-OS Data Center)</option>
+                      <option value="hpe_aruba">HPE Aruba Networking (AOS-CX / ProCurve)</option>
+                      <option value="dell_os10">Dell EMC PowerSwitch (SmartFabric OS10)</option>
+                      <option value="extreme_exos">Extreme Networks (ExtremeXOS / VOSS)</option>
+                      <option value="brocade_fastiron">Ruckus / Brocade ICX (FastIron)</option>
+                      <option value="allied_telesis">Allied Telesis (AlliedWare Plus)</option>
+                      <option value="f5_bigip">F5 Networks BIG-IP (TMOS)</option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <label>Internal Running Configuration Stream</label>
+                  <button class="sample-btn" onclick="copyConfigToCorrelation()">Use Ingested Config</button>
+                </div>
+                <textarea id="corr-config-input" rows="12" placeholder="Paste running configuration or click 'Use Ingested Config'..."></textarea>
+              </div>
+            </div>
+
+            <!-- Right: Correlated Exposure Radar -->
+            <div>
+              <h4 style="margin-bottom: 12px; color: var(--accent-cyan);">Attack Exposure Matrix</h4>
+              <div id="corr-results-empty" style="padding: 40px; text-align: center; border: 1px dashed var(--border-color); border-radius: 8px;">
+                <p class="text-muted">Click <strong>'Execute Attack Correlation'</strong> to probe perimeter and correlate against internal configuration rules.</p>
+              </div>
+
+              <div id="corr-results-box" style="display: none;">
+                <div class="scorecard-grid">
+                  <div class="score-card">
+                    <div class="score-card-title">Perimeter Ports Open</div>
+                    <div class="score-card-value" id="corr-open-ports" style="color: var(--accent-cyan);">0</div>
+                  </div>
+                  <div class="score-card">
+                    <div class="score-card-title">Confirmed Pathways</div>
+                    <div class="score-card-value" id="corr-confirmed-pathways" style="color: var(--accent-red);">0</div>
+                  </div>
+                  <div class="score-card">
+                    <div class="score-card-title">Exposure Score</div>
+                    <div class="score-card-value" id="corr-risk-score">LOW</div>
+                  </div>
+                </div>
+
+                <div class="card mt-20" style="padding: 16px;">
+                  <h4 style="margin-bottom: 10px;">Confirmed Exploit Pathways & Defense-in-Depth Breakdown</h4>
+                  <div id="corr-pathways-list" class="checklist-container"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 10: DETERMINISTIC AST SANDBOX -->
+      <section id="linter-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3>Deterministic Ansible AST Verification Sandbox</h3>
+          </div>
+          <div class="form-group">
+            <label>Ansible Playbook Code to Verify</label>
+            <textarea id="ast-test-input" rows="12" placeholder="Paste Ansible Playbook YAML to test against AST and whitelist gates..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Expected Authorized Target Host</label>
+            <input type="text" id="ast-expected-host" value="" placeholder="e.g. CORE-ROUTER-EDGE01">
+          </div>
+          <button class="btn btn-primary" onclick="runAstLintCheck()">Execute AST Validation</button>
+
+          <div id="ast-result-box" class="ast-result-card" style="display: none; margin-top: 20px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB: ANSIBLE VAULT UTILITY -->
+      <section id="vault-tab" class="tab-panel">
+        <div class="grid-2col">
+          <!-- Left: Encrypt Plaintext -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Ansible Vault 1.1 Credential Encryptor</h3>
+              <span class="badge badge-success">AES-256-CBC PBKDF2</span>
+            </div>
+            <p class="text-muted mb-16">Natively encrypts sensitive enable secrets, TACACS+ keys, or SSH credentials into official Ansible Vault 1.1 format without requiring external ansible binaries.</p>
+
+            <div class="form-group">
+              <label>Plaintext Password / Secret Token</label>
+              <textarea id="vault-enc-input" rows="4" placeholder="Enter sensitive password or credential to encrypt..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Vault Encryption Password (Master Key)</label>
+              <input type="password" id="vault-enc-pass" placeholder="Enter master password to protect this vault">
+            </div>
+
+            <button class="btn btn-primary" onclick="executeVaultEncrypt()">Encrypt Vault Payload</button>
+
+            <div id="vault-enc-output-box" style="display: none; margin-top: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label>Encrypted $ANSIBLE_VAULT Payload</label>
+                <button class="sample-btn" onclick="copyVaultEncrypted()">Copy Vault Payload</button>
+              </div>
+              <textarea id="vault-enc-output" rows="7" readonly class="code-preview" style="font-family: var(--font-mono); font-size: 11.5px;"></textarea>
+            </div>
+          </div>
+
+          <!-- Right: Decrypt Vault -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Ansible Vault 1.1 Payload Decryptor</h3>
+              <span class="badge badge-ai">Integrity Verified</span>
+            </div>
+            <p class="text-muted mb-16">Validates PBKDF2 HMAC-SHA256 checksum and decrypts protected Ansible Vault payloads in-memory.</p>
+
+            <div class="form-group">
+              <label>Ansible Vault Payload ($ANSIBLE_VAULT;1.1;AES256)</label>
+              <textarea id="vault-dec-input" rows="4" placeholder="Paste $ANSIBLE_VAULT;1.1;AES256 payload here..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Vault Decryption Password</label>
+              <input type="password" id="vault-dec-pass" placeholder="Enter master decryption password">
+            </div>
+
+            <button class="btn btn-secondary" onclick="executeVaultDecrypt()">Decrypt Vault Payload</button>
+
+            <div id="vault-dec-output-box" style="display: none; margin-top: 16px;">
+              <label>Decrypted Plaintext Secret</label>
+              <textarea id="vault-dec-output" rows="4" readonly class="code-preview" style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-green);"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 11: KNOWLEDGE BASE -->
+      <section id="kb-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3>Security Knowledge Base & RAG Index</h3>
+            <span class="badge badge-success">CIS + NIST SP 800-53 + CVE + PCI-DSS</span>
+          </div>
+          <div class="form-group">
+            <input type="text" id="kb-search" oninput="filterKB()" placeholder="Search controls, CVEs, or benchmarks (e.g. 'telnet', 'CVE-2023-20198', 'CIS')...">
+          </div>
+          <div class="kb-cards-grid" id="kb-container"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+  <!-- DEVICE WEB MANAGEMENT GUI MODAL -->
+  <div id="device-web-gui-modal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center;">
+    <div class="card" style="width: 100%; max-width: 520px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); border: 1px solid var(--accent-cyan); margin: 20px;">
+      <div class="card-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+        <h3 style="display: flex; align-items: center; gap: 8px; margin: 0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          Device Web Management GUI
+        </h3>
+        <button class="sample-btn" onclick="closeDeviceWebGuiModal()" style="font-size: 16px; padding: 2px 8px; cursor: pointer;">&times;</button>
+      </div>
+
+      <p class="text-muted" style="font-size: 13px; margin: 14px 0 16px 0;">
+        Launch the web administration portal for your connected firewall, router, or switch.
+      </p>
+
+      <div class="form-group mb-12">
+        <label>Target Appliance IP / Hostname</label>
+        <input type="text" id="gui-modal-host" placeholder="e.g. 192.168.1.1" value="">
+      </div>
+
+      <div class="grid-2col mb-12">
+        <div class="form-group">
+          <label>Protocol</label>
+          <select id="gui-modal-proto" onchange="updateGuiModalPreview()">
+            <option value="https" selected>HTTPS (Strict TLS)</option>
+            <option value="http">HTTP (Cleartext)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Web GUI Port</label>
+          <input type="number" id="gui-modal-port" value="4444" placeholder="4444" oninput="updateGuiModalPreview()">
+        </div>
+      </div>
+
+      <div class="form-group mb-16">
+        <label style="font-size: 11.5px; color: var(--text-muted);">Quick Port Presets:</label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="sample-btn" onclick="setGuiModalPort(4444, 'https')">4444 (FortiGate)</button>
+          <button type="button" class="sample-btn" onclick="setGuiModalPort(443, 'https')">443 (HTTPS Default)</button>
+          <button type="button" class="sample-btn" onclick="setGuiModalPort(8443, 'https')">8443 (Alt SSL)</button>
+          <button type="button" class="sample-btn" onclick="setGuiModalPort(80, 'http')">80 (HTTP)</button>
+        </div>
+      </div>
+
+      <div style="padding: 12px 14px; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.25); border-radius: 6px; margin-bottom: 20px;">
+        <div style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px;">Target URL Preview:</div>
+        <div id="gui-modal-preview-url" style="font-family: var(--font-mono); font-size: 13.5px; color: var(--accent-cyan); font-weight: 700;">
+          https://192.168.236.99:4444/
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn btn-secondary" onclick="closeDeviceWebGuiModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="launchDeviceWebGuiFromModal()" style="display: inline-flex; align-items: center; gap: 6px;">
+          <span>Open Web GUI in New Window ↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=2.6.3"></script>
+</body>
+</html>
