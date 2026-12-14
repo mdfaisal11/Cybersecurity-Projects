@@ -1,0 +1,19 @@
+[Unit]
+Description=AutoDefend Enterprise EDR & SIEM Endpoint Agent
+Documentation=https://github.com/autodefend/edr
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/autodefend
+ExecStart=/usr/bin/python3 /opt/autodefend/agent.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

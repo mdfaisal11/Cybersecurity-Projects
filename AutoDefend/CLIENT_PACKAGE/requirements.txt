@@ -1,0 +1,3 @@
+# AutoDefend Enterprise EDR — Client Agent Dependencies
+# Lightweight: Only psutil is required for system monitoring and process containment
+psutil>=5.9.0
